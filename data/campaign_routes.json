@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "campaign": "troco",
+  "branches": [
+    {"act":1,"title":"Uma moeda no telhado","hook":"No alto da peixaria, uma moeda presa na calha espirra fuligem. Se ela tocar o sino, a feira inteira vai acordar.","safe":"Comprar uma escada","risk":"Subir pelo toldo","ability":1,"success":"A gorjeta solta um assobio. As pilhas da feira perdem o ritmo.","effect":"accuracy"},
+    {"act":1,"title":"Café para os vigias","hook":"Os dois vigias do mercado cochilam no plantão. Um bule de café de casca de laranja pode render um mapa das barracas.","safe":"Pagar o café","risk":"Imitar o apito do fiscal","ability":5,"success":"O vigia marca cada barraca no mapa. O grupo conhece os melhores esconderijos.","effect":"defense"},
+    {"act":2,"title":"Chumbo no fundo","hook":"O peixeiro fisgou uma bolsa de moedas de chumbo. Benta reconhece o nó no cordão. É de uma das famílias de pescadores.","safe":"Alugar uma rede","risk":"Puxar a bolsa do lodo","ability":0,"success":"O fundo falso guardava um recibo da alfândega. O barqueiro aceita o papel como parte do pagamento.","effect":"fare"},
+    {"act":2,"title":"Os cacos cantam","hook":"Da escadaria chegam vozes dentro de garrafas partidas. Uma repete o nome de Benta. A outra pede água.","safe":"Levar as garrafas à botica","risk":"Juntar as vozes","ability":4,"success":"Agradecidas, as vozes prometem cantar para os conjuradores durante a luta final.","effect":"mana"},
+    {"act":3,"title":"A chave de açúcar","hook":"A confeiteira conta que o fiscal esqueceu a chave do armazém dentro de um pudim. Restou o desenho da fechadura.","safe":"Encomendar um molde","risk":"Decifrar a marca no caramelo","ability":3,"success":"O molde entra justo no fecho. O Cofre começará a luta com uma dobradiça a menos.","effect":"lock"},
+    {"act":3,"title":"A conta dos estivadores","hook":"O sindicato dos estivadores pagou imposto até pelo peso das sombras. Há uma petição presa ao mastro da balsa.","safe":"Contratar um escrivão","risk":"Falar com o sindicato","ability":5,"success":"Os estivadores trouxeram escudos improvisados com tampas de barril.","effect":"defense"}
+  ]
+}

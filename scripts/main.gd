@@ -1,4 +1,4 @@
-extends "res://scripts/harbor.gd"
+extends "res://scripts/routes.gd"
 
 var controller_delay:=0.0
 var focus_action:=""
@@ -38,6 +38,9 @@ func _draw():
 	draw_rect(SCREEN,INK)
 	match mode:
 		"hub":draw_hub()
+		"lengths":draw_lengths()
+		"bridge":draw_bridge()
+		"branch":draw_branch()
 		"menu":draw_menu()
 		"book":draw_book()
 		"setup","rest":draw_setup()
@@ -224,11 +227,14 @@ func back():
 		selection=""
 		focus=return_focus
 	elif mode=="hub":hback()
+	elif mode=="lengths":go("menu")
+	elif mode=="branch":go("map")
+	elif mode=="bridge":overlay("pause")
 	elif mode=="sheet":
 		apply_squad(old_state)
 		go(after_edit)
 	elif mode=="catalog":go("sheet")
-	elif mode=="setup":go("book" if campaign else "menu")
+	elif mode=="setup":go("book" if campaign else "lengths")
 	elif mode=="book" or mode=="end":go("menu")
 	elif mode=="menu":pass
 	else:overlay("pause")
@@ -253,7 +259,24 @@ func _on_button(a:String):
 		haction(a.trim_prefix("v:"))
 		return
 	match a:
-		"harbor":enter_hub()
+		"harbor":
+			return_campaign=false
+			enter_hub()
+		"choose_length":
+			want_fresh=false
+			continue_thread=false
+			go("lengths")
+		"length1","length2","length4":begin_length(a.right(1).to_int())
+		"fresh":want_fresh=not want_fresh
+		"thread":continue_thread=not continue_thread
+		"branch":
+			current_branch()
+			go("branch")
+			autosave()
+		"branch_pay","branch_roll":branch_choice(a=="branch_pay")
+		"map_back":go("map")
+		"cave_side":side_cave()
+		"direct","risk","scout":next_job(a)
 		"hback":hback()
 		"hhome":hopen("home")
 		"hprev":hstep(-1)
@@ -333,7 +356,12 @@ func _on_button(a:String):
 				_spend_action()
 		"endturn":
 			if mode=="battle" and not _actor().is_enemy:_end_turn()
-		"replay":_create_story(seed_value)
+		"replay":
+			episode=1
+			session_sum=[0,0]
+			passage="direto"
+			previous_job=world.get("replay_parent",{}).duplicate()
+			_create_story(first_seed)
 		"retry":
 			overlay("")
 			if city:city_start()

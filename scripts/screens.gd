@@ -22,7 +22,7 @@ func draw_menu():
 	var intro=1.0 if slow_motion else smoothstep(0,.56,elapsed)
 	draw_texture_rect(LOGO,Rect2(20,17+bob-12*(1-intro),526,263),false)
 	var y=270
-	var items=[["Malpetrim","harbor",14],["O Troco que Fugiu","campaign",0],["One-shot","start",1],["Opções","settings",2],["Créditos","credits",14],["Sair","quit",3]]
+	var items=[["Malpetrim","harbor",14],["O Troco que Fugiu","campaign",0],["One-shot","choose_length",1],["Opções","settings",2],["Créditos","credits",14],["Sair","quit",3]]
 	if not checkpoint.is_empty():
 		items.push_front(["Continuar campanha","continue",12])
 	for i in items.size():
@@ -187,7 +187,7 @@ func draw_end():
 	if encounter=="city":
 		button(Rect2(470,592,329,52),"Voltar à cidade","habandon",3)
 		return
-	button(Rect2(470,592,329,52),"Nova one-shot","start",0)
+	button(Rect2(470,592,329,52),"Nova one-shot","choose_length",0)
 	button(Rect2(818,592,332,52),"Menu principal","menu",3)
 
 func draw_battle():

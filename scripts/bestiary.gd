@@ -165,16 +165,16 @@ func view(c,p:String):
 		var breed=TYPES[family]
 		var bio="Coleta · %s e %s.\n\n"%[NAMES[breed[0]],NAMES[breed[1]]]
 		if family in BROODS:
-			bio+="Rastro em %s. A cada terceira incursão surge um veterano. Na quinta, uma criatura rara.\n\n"%breed[3]
+			bio+="Rastro em %s. Em toda terceira patrulha há um veterano. Em toda quinta, uma criatura rara.\n\n"%breed[3]
 		elif family=="Moeda":bio+="Procure as moedas animadas na campanha O Troco que Fugiu.\n\n"
 		else:bio+="Patrulhe as ruelas para procurar os bandos locais.\n\n"
-		c.hpage(family,"%d registros"%list.size(),bio+_bounty(book),5,"port")
+		c.hpage(family,"%d registro%s"%[list.size(),"" if list.size()==1 else "s"],bio+_bounty(book),5,"port")
 		if book.bounty=="" and family!="Moeda":
 			c.option("Aceitar contrato · "+family,"track/"+family,0,true,"Valem apenas abates depois de aceitar.")
 		if family!="Moeda":c.option("Patrulhar · "+breed[3],"hunt/"+family,5,true,"Entre em combate contra três adversários.")
 		for key in list:
 			var entry=book.seen[key]
-			c.option("%s   ·   %d vitórias"%[key,entry.kills],"entry/"+key,15 if entry.kills>=3 else 14)
+			c.option("%s   ·   %d vitória%s"%[key,entry.kills,"" if entry.kills==1 else "s"],"entry/"+key,15 if entry.kills>=3 else 14)
 		if family=="Moeda" and list.is_empty():c.option("Voltar ao bestiário","book",14)
 		return
 	var recent="O primeiro abate de cada espécie rende um material extra. Vença três vezes para conhecer as defesas elementais."
@@ -197,11 +197,11 @@ func paint(c,r:Rect2):
 	c.tag("REGISTRO DE CAMPO    /    "+info.family.to_upper(),x,y,17,c.MINT,r.size.x-54)
 	c.art.pawn(c,u,Vector2(x+94,y+191),158,0 if c.slow_motion else c.clock)
 	c.title(label,x+211,y+54,28,c.GOLD,r.size.x-278)
-	c.txt("%d avistamentos    ·    %d vitórias"%[info.met,count],x+211,y+86,19,c.CREAM)
+	c.txt("%d avistamento%s    ·    %d vitória%s"%[info.met,"" if info.met==1 else "s",count,"" if count==1 else "s"],x+211,y+86,19,c.CREAM)
 	var lines=[
 		"PV %d     CA %d     Nível %d"%[u.max_hp,u.ac,u.level],
 		"Ataque +%d   Dano %d   MOV %d   Alcance %d"%[u.attack,u.damage,u.speed,u.range],
-		"Resiste a "+_traits(u.resistances)+"     Fraqueza · "+_traits(u.get("vulnerabilities",[]))
+		"Resistência · "+_traits(u.resistances)+"     Fraqueza · "+_traits(u.get("vulnerabilities",[]))
 	]
 	for i in 3:
 		var row=lines[i] if count>i else "Após %d vitória%s"%( [i+1,"" if i==0 else "s"] )
