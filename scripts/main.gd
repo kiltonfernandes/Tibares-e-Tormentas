@@ -87,17 +87,31 @@ func overlay(key:String):
 
 func draw_overlay():
 	match pause_page:
+		"pack":
+			var u=_actor()
+			var idx=party.find(u)
+			panel(Rect2(283,98,714,525),DARK,COPPER,true)
+			title("Bolsa de "+u.name,640,164,36,GOLD,630,1)
+			txt("O uso de um item consome a ação deste turno.",640,207,21,CREAM,640,1)
+			var keys=["potion","ether","antidote"]
+			for i in 3:
+				var count=modules.items.available(self,idx,keys[i])
+				var desc=["Poção   ·   +10 PV","Éter   ·   +5 PM","Antídoto   ·   Remover condições"][i]
+				var useful=[u.hp<u.max_hp,u.mp<u.max_mp,u.poison+u.burn+u.rooted+u.slow+u.mark>0][i]
+				button(Rect2(335,253+75*i,610,59),desc+"     × "+str(count),"use_"+keys[i],[7,9,10][i],false,count>0 and useful)
+			txt("A bolsa pessoal tem prioridade sobre o baú da cidade.",640,497,18,MUTED,616,1)
+			button(Rect2(335,528,610,53),"Voltar","close",3)
 		"pause":
 			panel(Rect2(398,67,484,588),DARK,COPPER,true)
 			title("Mesa em pausa",640,134,39,GOLD,425,1)
-			var msg="O progresso volta ao início desta etapa." if campaign else "A sessão One-shot dura até sair da mesa."
+			var msg="O progresso volta ao início desta etapa." if campaign else ("A luta recomeça ao reabrir a cidade." if city else "A sessão One-shot dura até sair da mesa.")
 			txt(msg,640,176,18,MUTED,431,1)
 			button(Rect2(439,209,402,55),"Continuar","close",0,true)
 			button(Rect2(439,277,402,55),"Grupo e poderes","party",13)
 			button(Rect2(439,345,402,55),"Como jogar","guide",14)
 			button(Rect2(439,413,402,55),"Opções","settings",2)
 			if mode=="battle":button(Rect2(439,481,402,55),"Reiniciar combate","retry",5)
-			button(Rect2(439,553,402,55),"Sair para o menu","leave",3)
+			button(Rect2(439,553,402,55),"Recuar para a cidade" if city else "Sair para o menu","leave",3)
 		"settings":
 			panel(Rect2(298,85,684,553),DARK,COPPER,true)
 			title("Opções",640,159,43,GOLD,545,1)
@@ -165,8 +179,8 @@ func draw_overlay():
 		"leave","replace":
 			var rep=pause_page=="replace"
 			panel(Rect2(290,210,700,318),DARK,COPPER,true)
-			title("Recomeçar campanha?" if rep else "Voltar ao menu?",640,287,39,GOLD,605,1)
-			prose("A nova campanha substituirá o salvamento anterior." if rep else ("Ao continuar, você volta ao início desta etapa." if campaign else "Você perderá o progresso desta sessão One-shot."),350,346,584,22,CREAM,2)
+			title("Recomeçar campanha?" if rep else ("Recuar para a cidade?" if city else "Voltar ao menu?"),640,287,39,GOLD,605,1)
+			prose("A nova campanha substituirá o salvamento anterior." if rep else ("Ao continuar, você volta ao início desta etapa." if campaign else ("Ao recuar, você perde o progresso dessa luta." if city else "Você perderá o progresso desta sessão One-shot.")),350,346,584,22,CREAM,2)
 			button(Rect2(340,424,291,55),"Cancelar","back")
 			button(Rect2(649,424,291,55),"Recomeçar" if rep else "Sair da mesa","new_confirm" if rep else "menu",3)
 		"rename":
@@ -303,6 +317,20 @@ func _on_button(a:String):
 				return_focus=focus
 				hovered_cell=_actor().position
 				cycle_target(1)
+		"pack":
+			if mode=="battle" and not _actor().is_enemy and not _actor().acted:overlay("pack")
+		"use_potion","use_ether","use_antidote":
+			if mode!="battle" or pause_page!="pack":return
+			var u=_actor()
+			if u.is_enemy or u.acted:return
+			var id=a.trim_prefix("use_")
+			if modules.items.use(self,party.find(u),id,u):
+				overlay("")
+				grid_focus=false
+				_log(u.name+" usou "+modules.items.db[id].name+".")
+				_fx(u.position,u.position,"heal",modules.items.db[id].name)
+				city_save()
+				_spend_action()
 		"endturn":
 			if mode=="battle" and not _actor().is_enemy:_end_turn()
 		"replay":_create_story(seed_value)

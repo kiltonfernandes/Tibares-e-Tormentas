@@ -225,9 +225,11 @@ func draw_battle():
 		for j in 2:
 			var sk=actor.skills[j]
 			button(Rect2(991,317+j*62,271,54),sk.name+"  ·  %d"%sk.cost,"skill"+str(j),skill_icon(sk.kind),selection=="skill"+str(j),not actor.acted and actor.mp>=sk.cost)
-		button(Rect2(991,446,271,49),"Encerrar turno","endturn",6)
+		button(Rect2(991,446,118,49),"Bolsa","pack",12,false,not actor.acted)
+		button(Rect2(1116,446,146,49),"Fim do turno","endturn")
 		var info="Mova e ataque na ordem que preferir."
 		var sel=selection if selection!="" else highlighted
+		if sel=="pack":info="Use uma poção, éter ou antídoto. Custa uma ação."
 		if sel.begins_with("skill"):
 			var sk=_skill(actor,sel)
 			info="%d PM · Alcance %d. %s"%[sk.cost,sk.range,sk.description]

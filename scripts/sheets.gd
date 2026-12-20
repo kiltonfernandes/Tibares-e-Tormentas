@@ -73,7 +73,7 @@ func draw_sheet():
 	backdrop("tavern",.8)
 	var u=party[slot]
 	var err=problems(slot)
-	header("Ficha de "+u.name,"Nível %d    /    %s"%( [lv, "Campanha" if campaign else "One-shot"] ))
+	header("Ficha de "+u.name,"Nível %d    /    %s"%( [lv, "Companhia" if city else ("Campanha" if campaign else "One-shot")] ))
 	panel(Rect2(34,101,369,526),DARK,COPPER,true)
 	face(u,Rect2(78,139,122,122))
 	art.pawn(self,u,Vector2(299,262),126,clock)
@@ -115,7 +115,7 @@ func draw_sheet():
 	txt(err if err!="" else "Treino de classe · "+u.training+"   /   Grau "+str(u.training_rank),241,679,20,RED if err!="" else MUTED,993)
 
 func skill_icon(kind:String):
-	return {"heal":7,"shield":6,"fire":8,"magic":9,"area":8,"frost":9,"push":6,"slow":9,"thrust":11,"poison":10,"sneak":10,"drain":10,"stun":5}.get(kind,5)
+	return {"summon":9,"mark":11,"rally":6,"heal":7,"shield":6,"fire":8,"magic":9,"area":8,"frost":9,"push":6,"slow":9,"thrust":11,"poison":10,"sneak":10,"drain":10,"stun":5}.get(kind,5)
 
 func collection()->Array:
 	match field:

@@ -28,11 +28,42 @@ const TRAINING := {
 	"wilder": ["Surto", "damage", 1]
 }
 
+# Uma linhagem concede uma manobra situacional além dos ajustes individuais.
+# A chave segue a família ou, para variantes monstruosas, a forma corporal.
+const HERITAGE := {
+	"humano":"Adaptação · +1 no acerto depois de mover.",
+	"anao":"Pés de pedra · ignora empurrões e reduz o dano de espinhos em 2.",
+	"elfo":"Vista longa · +2 no acerto de longe ao atacar do alto.",
+	"meio-elfo":"Mediação · curas e escudos também limpam veneno.",
+	"meio-orc":"Revide · +2 de dano abaixo de metade dos PV.",
+	"goblin":"Escapada · sair de perto de um inimigo não provoca reação.",
+	"gnomo":"Engenho · desarma espinhos ao pisar neles.",
+	"halfling":"Pequeno alvo · +2 CA contra tiros se tiver cobertura.",
+	"orc":"Investida · +2 de dano ao avançar três casas.",
+	"demonio":"Fumaça · imune ao piso em chamas.",
+	"draconico":"Sopro antigo · +2 de dano com fogo e gelo.",
+	"reptil":"Escamas · sofre 1 de dano a menos ao ser flanqueado.",
+	"alado":"Voo baixo · ignora espinhos e gelo no piso.",
+	"celestial":"Amparo · +2 PV em curas lançadas.",
+	"fera":"Caçada · +2 de dano contra inimigos feridos pela metade.",
+	"aquatico":"Maré · imune ao piso em chamas.",
+	"inseto":"Ferrão · o veneno dura mais um turno.",
+	"felino":"Emboscada · +2 de dano ao flanquear.",
+	"drow":"Sol negro · ignora a cobertura ao atacar de longe.",
+	"constructo":"Estrutura · imune a empurrões.",
+	"centauro":"Galope · +2 de dano ao avançar três casas.",
+	"minotauro":"Chifres · empurra uma casa extra.",
+	"fauno":"Encanto · curas e escudos também limpam lentidão."
+}
+
 var db: Dictionary
 
 func _init() -> void:
 	db = JSON.parse_string(FileAccess.get_file_as_string(SOURCE))
 	for race in db.races:
+		race["lineage"] = race.family if HERITAGE.has(race.family) else race.body
+		race["heritage"] = HERITAGE[race.lineage]
+		race.desc += "  " + race.heritage
 		race["resistances"] = race.get("resistances", [])
 		for tag in race.resistances:
 			race.desc += "  Res. " + RESIST_NAMES[tag]
@@ -121,6 +152,7 @@ func hero(slot: int, race_id: int, class_id: int, opts: Dictionary = {}) -> Dict
 	base.merge({
 		"id": "hero%d" % slot, "name": hero_name, "class": archetype.name, "class_id": cid, "race": race.name,
 		"race_id": rid, "subclass": secondary, "subclass_name": skill_name, "body": race.body, "role": archetype.role,
+		"lineage":race.lineage, "heritage":race.heritage,
 		"level": level, "training": training[0], "training_rank": training_rank, "gear": kit_id, "feat": feat_id,
 		"equipment": kit.name, "feat_name": feat.name, "stats": stats, "skills": skills,
 		"resistances": race.resistances.duplicate(), "max_hp": base.hp, "max_mp": base.mp,

@@ -532,7 +532,7 @@ func _shade_cells(c,t:float)->void:
 	var selection:String=c.selection if not a.is_enemy else ""
 	var cursor:Vector2i=c.hovered_cell
 	var spec:Dictionary=c._skill(a,selection) if selection.begins_with("skill") else {}
-	var support:bool=spec.get("kind","") in ["heal","shield","guard"]
+	var support:bool=spec.get("kind","") in ["heal","shield","guard","summon","rally"]
 	var pulse:=sin(t*4.0)*0.5+0.5
 	var area:bool=spec.get("kind","")=="area" and c._can_target(cursor,selection)
 	for y in range(DIM):
@@ -550,6 +550,19 @@ func _shade_cells(c,t:float)->void:
 				_border(c,p,Color(LEAF if support else FOE,0.35),0.94,1,0.20)
 			if area and c._distance(cursor,q)<=1:
 				_border(c,p,SUN,0.9,3.0,0.28)
+			if c.floor_effects.has(q):
+				var hot:bool=c.floor_effects[q].kind=="fire"
+				var tint:=Color("ff743b") if hot else Color("7cedff")
+				_border(c,p,tint,0.79,2,0.22+pulse*0.16)
+				for i in 3:
+					var flame:=p+Vector2((i-1)*20,9)
+					if hot:
+						var rise:=int(2*sin(t*6+i*2))
+						c.draw_rect(Rect2(flame+Vector2(-5,-7),Vector2(10,7)),Color("fa5329"))
+						c.draw_rect(Rect2(flame+Vector2(-2,-11+rise),Vector2(5,9-rise)),Color("ffcf4b"))
+					else:
+						c.draw_line(flame-Vector2(5,4),flame+Vector2(5,4),tint,2)
+						c.draw_line(flame-Vector2(-5,4),flame+Vector2(-5,4),Color("fffaf5"),2)
 			if c.traps.has(q):
 				_border(c,p,Color("ffc777"),0.7,2.0,0.2)
 				for dx in [-13,0,13]:
@@ -703,6 +716,18 @@ func _pieces(c,t:float)->void:
 		elif c.hovered_cell==unit.position:
 			_border(c,p,col,0.5,3,0.16)
 		c.art.pawn(c,unit,p,h,t,item.pose,item.flip)
+		if unit.get("summon",0)>0:
+			# The caster binds a little firefly to an ally for three pulses.
+			var wisp:Vector2=(p+Vector2(28+sin(t*3)*5,-h*.68+cos(t*4)*5)).round()
+			c.draw_circle(wisp,15,Color("ffe78044"))
+			for sign_x in [-1,1]:
+				var wing:=wisp+Vector2(7*sign_x,-3+roundf(3*sin(t*20)))
+				c.draw_rect(Rect2(wing-Vector2(3,2),Vector2(6,4)),Color("ffeebb"))
+			c.draw_rect(Rect2(wisp-Vector2(5,6),Vector2(10,12)),DARK)
+			c.draw_rect(Rect2(wisp-Vector2(3,4),Vector2(6,8)),Color("fff67f"))
+			c.draw_rect(Rect2(wisp-Vector2(4,4),Vector2(8,4)),Color("ff9a43"))
+		if unit.get("enraged",false):
+			_border(c,p,Color("ff7944"),.62,3,.2)
 	for item in pieces:
 		if not item.has("unit"): continue
 		var unit:Dictionary=item.unit
