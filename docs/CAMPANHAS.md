@@ -1,8 +1,24 @@
-# Plano de expansão: campanhas
+# Campanha 1 · O Troco que Fugiu
 
-A V1 concentra-se em sessões independentes. A tela principal já distingue One-shot e Campanha, mantendo a segunda opção desativada enquanto não há conteúdo roteirizado.
+A campanha é uma história curta para a primeira mesa de quatro personagens. A duração de 20 minutos é uma estimativa para quem está aprendendo os controles. A leitura, a criação de personagens e a resolução dos desafios mudam esse tempo.
 
-O gerador de sessões em `scripts/story_generator.gd` aceita uma semente explícita e retorna um contrato de história: título, contratante, objetivo, gancho, complicação, dificuldade, local, inimigos, recompensa e conclusão. A batalha recebe esse contrato, e a interface fica responsável pela apresentação da mesa. Uma campanha futura poderá carregar o mesmo contrato de um arquivo de atos fixos, preservando o motor de combate.
+## Roteiro da partida
+
+| Ato | Lugar | O que o jogador aprende |
+| --- | --- | --- |
+| A gorjeta | Taverna da Benta | Acompanhar o mestre, escolher uma abordagem e rolar o d20 com o melhor atributo disponível. |
+| Correria na feira | Mercado do Sino | Completar ou pular o percurso de tábuas, mover um herói e atacar as três pilhas de moedas. |
+| O barqueiro | Cais das Lanternas | Ajustar o grupo no nível 2 e decidir se vale a pena gastar os tibares recuperados. |
+| O Cofre Faminto | Armazém da Alfândega | Resolver o segundo desafio opcional e reagir à investida do chefe. |
+| Sobremesa | Taverna da Benta | Encerrar a sessão e receber o saldo da partida. |
+
+O primeiro combate começa com o primeiro personagem. Para estrear, tente cercar uma pilha com o guerreiro e o ladino. Deixe espaço para o clérigo chegar perto de quem precisa de cura. No cais, as opções incluem entrar pela frente, pagar o barco, negociar e investigar o fecho. O barco permite começar em posição de flanco.
+
+## Pontos de retorno
+
+O jogo grava o progresso em `user://malpetrim-v2.json`. A continuação de uma luta recomeça o confronto. Um desafio interrompido volta ao mapa de onde ele parte. É possível abrir uma sessão One-shot e continuar a campanha depois. Uma nova campanha pede confirmação antes de substituir a anterior.
+
+Os diálogos, escolhas e passagens de ato ficam em [session.gd](../scripts/session.gd), os desafios em [trials.gd](../scripts/trials.gd) e as regras das lutas em [combat.gd](../scripts/combat.gd). A sessão procedural continua usando um gerador independente, com uma semente por história.
 
 ## Formato proposto para um pacote de campanha
 
@@ -37,7 +53,7 @@ O gerador de sessões em `scripts/story_generator.gd` aceita uma semente explíc
 }
 ```
 
-O formato acima é uma proposta de contrato, ainda não há carregador/exportador. Próximos passos: validar IDs e destinos, salvar ficha e estado, suportar ramificações, desbloquear atos e adicionar pacotes independentes. Em Godot, pacotes podem ser dados adicionados à distribuição; no Mega Drive requerem novo cartucho ou imagem de ROM, com armazenamento adaptado ao hardware.
+Esse formato serve como proposta para expansões. A campanha atual usa o roteiro incluído no projeto. Um carregador de pacotes externos precisaria validar os identificadores de atos, os destinos e a versão mínima.
 
 ## Princípios narrativos
 
@@ -46,3 +62,4 @@ O formato acima é uma proposta de contrato, ainda não há carregador/exportado
 - Resultado de teste muda o estado da sessão.
 - Humor nasce da conversa, das escolhas e das consequências dos dados.
 - Toda arte, narrativa e personagem específico criado para o jogo deve ser original; avaliar permissões de marcas e elementos oficiais antes de ampliar.
+

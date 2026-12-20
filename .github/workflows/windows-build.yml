@@ -7,14 +7,18 @@ concurrency:
   group: windows-build-main
   cancel-in-progress: true
 permissions:
-  contents: write
+  contents: read
 jobs:
   build-windows:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Install Godot 4.8 and release template
         shell: bash
         run: |
@@ -42,13 +46,90 @@ jobs:
           path: dist/windows/
           if-no-files-found: error
           retention-days: 30
-      - name: Publish current downloadable release
-        if: github.ref == 'refs/heads/main' && success()
+          overwrite: true
+
+  verify-exe:
+    name: Testar EXE no Windows x64
+    needs: build-windows
+    runs-on: windows-latest
+    permissions:
+      contents: read
+    timeout-minutes: 8
+    steps:
+      - name: Obter o pacote de distribuição
+        uses: actions/download-artifact@v4
+        with:
+          name: Tibares-e-Tormentas-Windows-x64
+          path: dist/windows
+      - name: Verificar a integridade e iniciar o EXE isolado
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $name = 'Tibares-e-Tormentas-Windows-x64.exe'
+          $artifact = Get-Item -LiteralPath "dist/windows/$name"
+          $sum = (Get-FileHash -Algorithm SHA256 -LiteralPath $artifact.FullName).Hash
+          $checks = Get-Content -LiteralPath 'dist/windows/SHA256SUMS.txt'
+          if ($checks -notcontains "$sum  $name") { throw 'O SHA-256 do EXE diverge do valor gerado na exportação.' }
+          $folder = Join-Path $env:RUNNER_TEMP 'tibares-standalone'
+          New-Item -ItemType Directory -Path $folder -Force | Out-Null
+          $path = Join-Path $folder $name
+          Copy-Item -LiteralPath $artifact.FullName -Destination $path
+          $arguments = @('--headless', '--audio-driver', 'Dummy', '--verbose', '--quit-after', '30', '--log-file', 'native.log')
+          $process = Start-Process -FilePath $path -ArgumentList $arguments -WorkingDirectory $folder -PassThru
+          if (-not $process.WaitForExit(90000)) {
+            Stop-Process -Id $process.Id -Force
+            throw 'O jogo excedeu o tempo de inicialização no Windows.'
+          }
+          $log = Get-Content -LiteralPath (Join-Path $folder 'native.log') -Raw
+          Write-Output $log
+          $cleanLog = $log -replace '\x1B\[[0-9;]*[mK]', ''
+          if ($process.ExitCode -ne 0 -or !$cleanLog -or $cleanLog -cmatch '(?m)^\s*(?:SCRIPT ERROR|ERROR):') {
+            throw "Falha ao iniciar o jogo no Windows. Código de saída $($process.ExitCode)."
+          }
+          Write-Output 'O executável abriu e encerrou normalmente após 30 quadros em modo headless no Windows x64.'
+
+  publish:
+    name: Publicar a versão verificada
+    needs: [build-windows, verify-exe]
+    if: github.ref == 'refs/heads/main' && success()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    timeout-minutes: 10
+    steps:
+      - name: Ler versão do projeto
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Obter o mesmo pacote testado no Windows
+        uses: actions/download-artifact@v4
+        with:
+          name: Tibares-e-Tormentas-Windows-x64
+          path: dist/windows
+      - name: Publicar EXE, ZIP e hashes
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
+          (cd dist/windows && sha256sum -c SHA256SUMS.txt)
           version="$(sed -n 's/^config\/version="\(.*\)"/\1/p' project.godot)"
+          test -n "$version"
           tag="v${version}-build.${GITHUB_RUN_NUMBER}.${GITHUB_RUN_ATTEMPT}"
-          gh release create "$tag" --target "$GITHUB_SHA" --title "Tibares & Tormentas $version · Windows x64 · build $GITHUB_RUN_NUMBER" --notes "Build portátil Godot 4.8. Alpha experimental. EXE com dados incorporados; ZIP inclui arte e licenças. F11/View: tela cheia. Teste de regressão do projeto e do pacote incorporado concluído. Executável sem assinatura digital; validação em Windows/ROG Ally ainda pendente." --latest dist/windows/Tibares-e-Tormentas-Windows-x64.exe dist/windows/Tibares-e-Tormentas-Windows-x64.zip dist/windows/SHA256SUMS.txt
+          cat > "$RUNNER_TEMP/release-notes.md" <<NOTES
+          ## Tibares & Tormentas · $version
+
+          A edição 2.0.0 apresenta a campanha **O Troco que Fugiu**, com duas batalhas em Malpetrim, e mantém as sessões procedurais no modo One-shot.
+
+          - Abra o EXE portátil diretamente no Windows de 64 bits ou extraia o ZIP para obter também as artes, a trilha sonora, os controles e as licenças.
+          - A campanha salva o progresso por etapa. Use Start ou Esc para pausar e F11 ou View para alternar a tela cheia.
+          - O executável contém os dados do jogo e o runtime Godot 4.8. O arquivo ainda não tem assinatura digital.
+
+          Os testes automatizados cobriram o projeto, os dados incorporados e a inicialização do EXE em modo headless no Windows x64. Faltam a validação no ROG Ally físico e os testes com jogadores.
+          NOTES
+          gh release create "$tag" --target "$GITHUB_SHA" \
+            --title "Tibares & Tormentas $version · Windows x64 · build $GITHUB_RUN_NUMBER" \
+            --notes-file "$RUNNER_TEMP/release-notes.md" --latest \
+            dist/windows/Tibares-e-Tormentas-Windows-x64.exe \
+            dist/windows/Tibares-e-Tormentas-Windows-x64.zip \
+            dist/windows/SHA256SUMS.txt
