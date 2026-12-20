@@ -1,0 +1,599 @@
+{
+  "roots": [
+    {
+      "name": "O lobo da maré",
+      "hook": "Um lobo de espuma anda roubando sardinha sem sair molhado.",
+      "step": "Seguir as pegadas de sal",
+      "goal": "afastar o lobo de espuma",
+      "ending": "O lobo se desfaz na maré. Os pescadores enfim têm sardinha para vender.",
+      "leader": "Lobo de espuma",
+      "kind": "caça"
+    },
+    {
+      "name": "Bico de cobre",
+      "hook": "Uma ave de bronze cobra pedágio por teto atravessado.",
+      "step": "Montar uma isca de latão",
+      "goal": "capturar a ave de bronze",
+      "ending": "A ave vira catavento e agora anuncia o tempo de graça.",
+      "leader": "Bico de Cobre",
+      "kind": "caça"
+    },
+    {
+      "name": "A sombra do guindaste",
+      "hook": "A sombra de um guindaste se soltou e derruba cargas à noite.",
+      "step": "Acender três lampiões",
+      "goal": "prender a sombra rebelde",
+      "ending": "Com uma nova solda de luz, a sombra retorna ao dono.",
+      "leader": "Sombra solta",
+      "kind": "caça"
+    },
+    {
+      "name": "Ratos de cartola",
+      "hook": "Uma quadrilha de ratos de cartola fez um túnel até o cofre.",
+      "step": "Rastrear farelos de queijo",
+      "goal": "expulsar o rei dos ratos",
+      "ending": "O banco veda o túnel e proíbe cartolas na agência.",
+      "leader": "Rei dos ratos",
+      "kind": "caça"
+    },
+    {
+      "name": "Garra de renda",
+      "hook": "Um caranguejo gigante guarda dezenas de roupas roubadas.",
+      "step": "Desenrolar os fios do ninho",
+      "goal": "arrebanhar o caranguejo",
+      "ending": "As rendeiras recuperam o enxoval. O crustáceo fica com uma gravata.",
+      "leader": "Garra de Renda",
+      "kind": "caça"
+    },
+    {
+      "name": "Quem mastiga o cais?",
+      "hook": "O barulho sob o cais vem de um cupim maior que um bote.",
+      "step": "Examinar a serragem",
+      "goal": "afugentar o cupim gigante",
+      "ending": "O cupim troca o cais por uma ilha de troncos à deriva.",
+      "leader": "Cupim gigante",
+      "kind": "caça"
+    },
+    {
+      "name": "Cobras sem música",
+      "hook": "Uma flauta rachada atraiu víboras de vidro.",
+      "step": "Afinar a flauta",
+      "goal": "dispersar as víboras",
+      "ending": "O som certo desfaz o encanto e o chão brilha de escamas.",
+      "leader": "Víbora de vidro",
+      "kind": "caça"
+    },
+    {
+      "name": "O bicho da chuva",
+      "hook": "Um sapo de nuvem engoliu a água de três cisternas.",
+      "step": "Encontrar o eco do coaxar",
+      "goal": "fazer o sapo chover",
+      "ending": "Uma chuva de dez minutos enche as cisternas e acaba com o piquenique.",
+      "leader": "Sapo de nuvem",
+      "kind": "caça"
+    },
+    {
+      "name": "Sal que canta",
+      "hook": "A banda perdeu o tom. Só cristais de sal musical salvam o desfile.",
+      "step": "Separar cristais pelo som",
+      "goal": "juntar o sal musical",
+      "ending": "O desfile sai no tom certo. Até o bacalhau acompanha o refrão.",
+      "leader": "Salineiro",
+      "kind": "coleta"
+    },
+    {
+      "name": "O último pavio",
+      "hook": "O farol precisa de óleo de estrela para aguentar a neblina.",
+      "step": "Recolher gotas de luz",
+      "goal": "entregar o óleo de estrela",
+      "ending": "A luz do farol traz de volta dois barcos e uma mariposa enorme.",
+      "leader": "Saqueador",
+      "kind": "coleta"
+    },
+    {
+      "name": "Barro para o forno",
+      "hook": "O oleiro tem uma encomenda de louça à prova de feitiços.",
+      "step": "Amassar argila azul",
+      "goal": "levar o barro encantado",
+      "ending": "A louça resiste ao primeiro feitiço e à primeira queda.",
+      "leader": "Oleiro rival",
+      "kind": "coleta"
+    },
+    {
+      "name": "Pimenta fria",
+      "hook": "A última colheita de pimenta fria desapareceu no caminho da feira.",
+      "step": "Provar as sementes",
+      "goal": "recuperar a pimenta fria",
+      "ending": "O molho refresca até os dragões. A receita vira segredo de família.",
+      "leader": "Atravessador",
+      "kind": "coleta"
+    },
+    {
+      "name": "Receita de família",
+      "hook": "Uma febre se espalha e falta casca de amoreira na botica.",
+      "step": "Raspar três cascas",
+      "goal": "repor as ervas da botica",
+      "ending": "O chá é amargo. Na manhã seguinte os doentes já pedem açúcar.",
+      "leader": "Erveiro falso",
+      "kind": "coleta"
+    },
+    {
+      "name": "As sete chaves",
+      "hook": "Um aprendiz espalhou pelo chão sete peças da mesma chave.",
+      "step": "Separar os dentes de metal",
+      "goal": "recompor a chave",
+      "ending": "A chave abre o arquivo e revela uma oitava peça sobressalente.",
+      "leader": "Chaveiro",
+      "kind": "coleta"
+    },
+    {
+      "name": "O peso do céu",
+      "hook": "A balança dos mercadores só aceita pedras caídas do céu.",
+      "step": "Peneirar a poeira de meteoros",
+      "goal": "pesar os fragmentos",
+      "ending": "A feira adota a nova medida. Um quilo volta a pesar um quilo.",
+      "leader": "Falsário",
+      "kind": "coleta"
+    },
+    {
+      "name": "Roda de capoeira",
+      "hook": "Um berimbau de prata perdeu suas cabaças encantadas.",
+      "step": "Examinar as cascas",
+      "goal": "reunir as cabaças",
+      "ending": "A roda atravessa a noite e a prata vibra até o amanhecer.",
+      "leader": "Batedor",
+      "kind": "coleta"
+    },
+    {
+      "name": "O imposto do vento",
+      "hook": "Um fiscal cobra por cada vela de barco que infla.",
+      "step": "Comparar os recibos",
+      "goal": "provar a fraude do vento",
+      "ending": "A taxa cai. O fiscal ainda tenta cobrar pelo último suspiro.",
+      "leader": "Fiscal falso",
+      "kind": "investigação"
+    },
+    {
+      "name": "O fantasma do almoço",
+      "hook": "Todo dia um prato vazio aparece na conta da taverna.",
+      "step": "Cruzar pedidos e horários",
+      "goal": "identificar o falso fantasma",
+      "ending": "O cozinheiro de outra rua devolve a louça e paga o almoço.",
+      "leader": "Impostor",
+      "kind": "investigação"
+    },
+    {
+      "name": "Um nome a mais",
+      "hook": "Uma assinatura extra apareceu em todas as escrituras do bairro.",
+      "step": "Decifrar a tinta invisível",
+      "goal": "desmascarar o grileiro",
+      "ending": "As casas voltam aos donos. A tinta confessa por escrito.",
+      "leader": "Grileiro",
+      "kind": "investigação"
+    },
+    {
+      "name": "Luz na garrafa",
+      "hook": "Uma mensagem engarrafada promete ouro para quem abrir o lacre.",
+      "step": "Ler o selo contra a luz",
+      "goal": "expor o golpe da garrafa",
+      "ending": "As garrafas viram vasos e o golpe perde o brilho.",
+      "leader": "Charlatão",
+      "kind": "investigação"
+    },
+    {
+      "name": "A hora roubada",
+      "hook": "Os relógios do porto pulam a última hora de trabalho pago.",
+      "step": "Conferir os pêndulos",
+      "goal": "desvendar o atraso dos salários",
+      "ending": "O pessoal recebe os atrasados e tira uma hora de folga.",
+      "leader": "Feitor",
+      "kind": "investigação"
+    },
+    {
+      "name": "Um retrato por noite",
+      "hook": "Alguém pinta retratos de futuros assaltos nas portas.",
+      "step": "Comparar os pigmentos",
+      "goal": "encontrar o pintor cúmplice",
+      "ending": "O pincel agora pinta os cartazes de procurados da guarda.",
+      "leader": "Pintor",
+      "kind": "investigação"
+    },
+    {
+      "name": "As duas noivas",
+      "hook": "Duas famílias reservaram o mesmo salão com o mesmo contrato.",
+      "step": "Localizar a cópia falsa",
+      "goal": "descobrir quem vendeu o salão",
+      "ending": "As famílias juntam as festas e dividem a conta do bolo.",
+      "leader": "Vigarista",
+      "kind": "investigação"
+    },
+    {
+      "name": "Pé de mentira",
+      "hook": "Pegadas enormes cercam a escola, mas o muro segue intacto.",
+      "step": "Medir o intervalo dos passos",
+      "goal": "desmontar o falso gigante",
+      "ending": "As pernas de pau vão para o circo e a escola reabre.",
+      "leader": "Saltimbanco",
+      "kind": "investigação"
+    },
+    {
+      "name": "A procissão do pão",
+      "hook": "A padaria quer distribuir pão antes do início do turno dos estivadores.",
+      "step": "Abrir caminho para a carroça",
+      "goal": "proteger a entrega de pão",
+      "ending": "O pão chega quentinho. Cada herói leva uma broa para casa.",
+      "leader": "Saqueador",
+      "kind": "escolta"
+    },
+    {
+      "name": "Dois pés esquerdos",
+      "hook": "O único mestre de dança da cidade torceu o pé na véspera do baile.",
+      "step": "Preparar uma liteira",
+      "goal": "escoltar o mestre de dança",
+      "ending": "O mestre rege o baile de uma cadeira e inventa um passo novo.",
+      "leader": "Capanga",
+      "kind": "escolta"
+    },
+    {
+      "name": "Carga de trovões",
+      "hook": "Uma remessa de fogos para a festa precisa viajar sem solavancos.",
+      "step": "Prender as caixas com cordas",
+      "goal": "proteger a carga de fogos",
+      "ending": "A festa ganha fogos e os carregadores ganham um dia de silêncio.",
+      "leader": "Bandido",
+      "kind": "escolta"
+    },
+    {
+      "name": "Voto de silêncio",
+      "hook": "Uma testemunha prometeu só falar diante da juíza.",
+      "step": "Encontrar uma rota discreta",
+      "goal": "acompanhar a testemunha",
+      "ending": "A juíza ouve a história. O escrivão pede uma segunda pena.",
+      "leader": "Interceptador",
+      "kind": "escolta"
+    },
+    {
+      "name": "A mascote naval",
+      "hook": "Uma cabra de uniforme precisa chegar ao navio do almirante.",
+      "step": "Atrair a cabra com capim",
+      "goal": "escoltar a mascote",
+      "ending": "A mascote embarca e come a patente do imediato.",
+      "leader": "Caçador",
+      "kind": "escolta"
+    },
+    {
+      "name": "Vidro sob rodas",
+      "hook": "O novo espelho da alfândega identifica mercadoria roubada.",
+      "step": "Forrar a carroça de palha",
+      "goal": "entregar o espelho intacto",
+      "ending": "O espelho estreia apontando para os talheres do próprio fiscal.",
+      "leader": "Contrabandista",
+      "kind": "escolta"
+    },
+    {
+      "name": "Música em trânsito",
+      "hook": "Uma fanfarra de aprendizes teme uma emboscada da banda rival.",
+      "step": "Escolher a rua mais larga",
+      "goal": "proteger a fanfarra",
+      "ending": "As bandas resolvem a disputa com um duelo de trombones.",
+      "leader": "Sabotador",
+      "kind": "escolta"
+    },
+    {
+      "name": "O andarilho cego",
+      "hook": "Um cartógrafo cego reconhece a cidade pelo som de seus sinos.",
+      "step": "Guiá-lo pelas badaladas",
+      "goal": "acompanhar o cartógrafo",
+      "ending": "O primeiro mapa sonoro de Malpetrim fica pronto ao cair da tarde.",
+      "leader": "Vigia",
+      "kind": "escolta"
+    },
+    {
+      "name": "As redes vazias",
+      "hook": "A tripulação de uma traineira sumiu depois de vender a pesca.",
+      "step": "Rastrear os nós de marinheiro",
+      "goal": "libertar os pescadores",
+      "ending": "Os pescadores voltam para casa e deixam as redes secando ao sol.",
+      "leader": "Mestre de jaulas",
+      "kind": "resgate"
+    },
+    {
+      "name": "Tinta e pena",
+      "hook": "A cronista da feira foi levada enquanto anotava um suborno.",
+      "step": "Seguir os borrões de tinta",
+      "goal": "resgatar a cronista",
+      "ending": "A edição da manhã traz a notícia na primeira página.",
+      "leader": "Cobrador",
+      "kind": "resgate"
+    },
+    {
+      "name": "O aprendiz de eco",
+      "hook": "Um rapaz preso num encanto só consegue repetir as últimas palavras alheias.",
+      "step": "Responder ao chamado",
+      "goal": "quebrar a prisão de eco",
+      "ending": "O aprendiz fala por conta própria e pede um pouco de silêncio.",
+      "leader": "Encantador",
+      "kind": "resgate"
+    },
+    {
+      "name": "Três gatos no escuro",
+      "hook": "Os gatos da botica foram capturados por colecionadores de azar.",
+      "step": "Espalhar folhas de hortelã",
+      "goal": "soltar os três gatos",
+      "ending": "Os gatos voltam à botica e derrubam todos os frascos de sorte.",
+      "leader": "Colecionador",
+      "kind": "resgate"
+    },
+    {
+      "name": "Um barril de medo",
+      "hook": "A aprendiz de tanoeiro mandou um pedido de ajuda batendo em madeira.",
+      "step": "Traduzir as batidas",
+      "goal": "salvar a aprendiz",
+      "ending": "A moça abre a própria oficina e instala um sino de emergência.",
+      "leader": "Carcereiro",
+      "kind": "resgate"
+    },
+    {
+      "name": "Asas de aluguel",
+      "hook": "Os pombos do correio foram vendidos junto com as cartas.",
+      "step": "Soltar uma ave de busca",
+      "goal": "libertar as aves do correio",
+      "ending": "As cartas chegam em ordem e a cobrança do resgate volta ao remetente.",
+      "leader": "Mercenário",
+      "kind": "resgate"
+    },
+    {
+      "name": "Quem guarda a guarda?",
+      "hook": "A patrulha caiu numa armadilha durante a ronda.",
+      "step": "Localizar os apitos",
+      "goal": "retirar os guardas do cerco",
+      "ending": "A patrulha se reúne e concede ao grupo uma tarde sem multas.",
+      "leader": "Capitão",
+      "kind": "resgate"
+    },
+    {
+      "name": "A sereia em terra",
+      "hook": "Uma cantora do mar foi trancada por quem queria vender sua voz.",
+      "step": "Seguir a melodia abafada",
+      "goal": "resgatar a cantora",
+      "ending": "A cantora volta ao mar e dedica o refrão a quem abriu a porta.",
+      "leader": "Pirata",
+      "kind": "resgate"
+    }
+  ],
+  "clients": [
+    "Benta, dona da estalagem",
+    "Nilo, carteiro",
+    "Mira, aprendiz de boticária",
+    "Olavo, cobrador de taxas",
+    "Íria, costureira",
+    "Zeca, fiscal do cais",
+    "Tereza, dona da banca de pastéis",
+    "Madalena, mestra de velas",
+    "Cida, fabricante de pipas",
+    "Bilé, juiz de regata",
+    "Suri, fiandeira",
+    "Rubem, timoneiro",
+    "Rita, carpinteira naval",
+    "Marcelina, violeira",
+    "Tomé, cartógrafo",
+    "Iná, guarda de ponte",
+    "Ari, mestre de obras",
+    "Samira, escultora",
+    "Pedro, amolador de facas",
+    "Crispim, pescador de pérolas",
+    "Naná, guardiã da fonte",
+    "Tibúrcio, escrivão",
+    "Cecília, tecelã",
+    "Djalma, luthier",
+    "Socorro, parteira",
+    "Nazira, negociante",
+    "Gil, torneiro",
+    "Benício, encadernador",
+    "Luzia, joalheira",
+    "Dona Ana, rendeira",
+    "Tuca, mestre de bateria",
+    "Jana, dona da tipografia",
+    "Afonso, jardineiro",
+    "Lina, tocadora de sino",
+    "Anita, curadora",
+    "Manoel, velejador",
+    "Tainá, guarda do farol",
+    "Gui, vendedor de fitas",
+    "Heloísa, pintora",
+    "Zezé, salineiro",
+    "Chico, mestre cervejeiro",
+    "Lia, bióloga marinha",
+    "Caetano, mágico de feira",
+    "Esperança, cozinheira",
+    "Dalva, mestra de dança",
+    "Ivo, barqueiro",
+    "Araci, chefe da ronda",
+    "Angelo, sapateiro",
+    "Cosme, porteiro",
+    "Glória, síndica"
+  ],
+  "motives": [
+    "Salvar o emprego",
+    "Pagar uma dívida antiga",
+    "Proteger a família",
+    "Manter a feira aberta",
+    "Garantir a festa do bairro",
+    "Cumprir uma promessa",
+    "Quitar um favor da guilda",
+    "Evitar uma disputa de vizinhos",
+    "Conquistar a confiança do conselho",
+    "Provar que a guarda se enganou",
+    "Livrar um parente de suspeita",
+    "Salvar a reputação da rua",
+    "Honrar a palavra de um amigo",
+    "Garantir a próxima encomenda",
+    "Recuperar o respeito do bairro",
+    "Pôr fim a uma velha rivalidade",
+    "Ganhar um lugar na associação",
+    "Impedir outro aumento de impostos",
+    "Acabar com a fofoca no cais",
+    "Reatar uma amizade",
+    "Conseguir uma licença de trabalho",
+    "Conquistar o voto dos pescadores",
+    "Sair do livro dos devedores",
+    "Dar um bom exemplo à turma",
+    "Deixar um legado para os netos"
+  ],
+  "complications": [
+    "A maré cobriu os rastros.",
+    "A guarda está em greve.",
+    "Ninguém quer depor sem lanche.",
+    "Uma testemunha só fala em rimas.",
+    "O vigia trocou de turno.",
+    "A rua virou palco de ensaio.",
+    "As pistas estão em código.",
+    "A neblina engoliu as placas.",
+    "A ronda trancou os becos.",
+    "Uma procissão fecha a rua.",
+    "Choveu tinta durante a noite.",
+    "Os mapas têm nomes antigos.",
+    "Os sinos abafam as conversas.",
+    "O acesso custa uma senha.",
+    "A ponte está em obras.",
+    "Uma multidão cerca o local.",
+    "O lampião mais próximo sumiu.",
+    "O guia perdeu os óculos.",
+    "A única pista cheira a peixe.",
+    "O informante só confia em bardos.",
+    "Um papagaio espalha boatos.",
+    "A carta chegou rasgada.",
+    "Dois irmãos contam versões opostas.",
+    "Os rivais chegaram antes.",
+    "As testemunhas usam máscaras.",
+    "O vento levou as provas.",
+    "Um bando de cabras barra a rua.",
+    "A marinha interditou o acesso.",
+    "O endereço mudou de número.",
+    "O portão está emperrado.",
+    "O vigia pede um favor caro.",
+    "Um cheiro de pimenta toma o ar.",
+    "Uma voz imita a do guia.",
+    "As pegadas fazem círculos.",
+    "A pista tem tinta fresca.",
+    "Uma torcida ocupa a entrada.",
+    "Alguém apagou os letreiros.",
+    "Uma fogueira bloqueia o atalho.",
+    "Os vizinhos exigem silêncio.",
+    "Uma poça reflete outro lugar."
+  ],
+  "twists": [
+    "A emboscada era para a guarda. Vocês chegaram cedo.",
+    "O selo no bilhete pertence a uma guilda extinta.",
+    "A rota de fuga passa por uma casa de espetáculos.",
+    "Um cúmplice resolve entregar o bando por uma sopa.",
+    "As marcas na porta são um aviso de quem já tentou entrar.",
+    "O bilhete tem outra mensagem no verso. A recompensa era uma isca.",
+    "A senha muda a cada toque do sino.",
+    "Há uma segunda entrada no fundo de um armário.",
+    "O mapa era de cabeça para baixo. O destino fica logo ali.",
+    "O chefe da ronda aparece no livro de propinas.",
+    "O papagaio da esquina entrega o esconderijo em alto e bom som.",
+    "Um barqueiro reconhece o nó usado pelos vigias.",
+    "Os rivais levam um retrato do grupo desenhado ontem.",
+    "O suposto fantasma que guarda a entrada está de folga.",
+    "O último recado veio escrito com suco de limão.",
+    "Uma ficha de jogo revela quem financiou o bando.",
+    "O sinal combinado é um espirro. Alguém trouxe pimenta.",
+    "A chave estava debaixo do tapete. O tapete é que era mágico.",
+    "Um dos vigias é primo de quem fez a denúncia.",
+    "Uma testemunha se disfarçou de estátua para esperar vocês.",
+    "A passagem secreta é usada pelo entregador de pão.",
+    "Uma moeda furada serve de cartão de visita da quadrilha.",
+    "Uma criança reconhece a caligrafia do aviso e aponta o caminho.",
+    "O cão de guarda permite visitas em troca de carinho.",
+    "O sinal de alarme é um galo treinado. Ele já viu vocês.",
+    "A porta falsa esconde uma escada de corda.",
+    "Uma marca na parede indica que o bando faz parte de uma rede maior.",
+    "Um espelho permite espiar a reunião dos rivais.",
+    "O dono da chave já fugiu. O molho ficou no balcão.",
+    "A ronda está apostando quanto tempo o grupo vai levar."
+  ],
+  "places": [
+    {
+      "name": "Taverna da Benta",
+      "terrain": "courtyard",
+      "detail": "A panela ferve."
+    },
+    {
+      "name": "Mercado do Sino",
+      "terrain": "market",
+      "detail": "Bancas fechadas."
+    },
+    {
+      "name": "Cais das Lanternas",
+      "terrain": "dock",
+      "detail": "Água nos pés."
+    },
+    {
+      "name": "Beco dos Oleiros",
+      "terrain": "alley",
+      "detail": "Cacos no chão."
+    },
+    {
+      "name": "Armazém da Alfândega",
+      "terrain": "warehouse",
+      "detail": "Caixotes vazios."
+    },
+    {
+      "name": "Escadaria do Poço",
+      "terrain": "stairs",
+      "detail": "Um eco responde."
+    },
+    {
+      "name": "Farol das Conchas",
+      "terrain": "stairs",
+      "detail": "O facho oscila."
+    },
+    {
+      "name": "Moinho de Sal",
+      "terrain": "warehouse",
+      "detail": "Pó nos olhos."
+    },
+    {
+      "name": "Jardim das Caldeiras",
+      "terrain": "courtyard",
+      "detail": "Vapor no ar."
+    },
+    {
+      "name": "Ponte Alta",
+      "terrain": "stairs",
+      "detail": "Madeira rangendo."
+    },
+    {
+      "name": "Templo da Colina",
+      "terrain": "courtyard",
+      "detail": "Cheiro de incenso."
+    },
+    {
+      "name": "Posto da Vigia",
+      "terrain": "warehouse",
+      "detail": "Botas na porta."
+    },
+    {
+      "name": "Ponta dos Ventos",
+      "terrain": "dock",
+      "detail": "O vento assobia."
+    },
+    {
+      "name": "Gruta da Maré",
+      "terrain": "stairs",
+      "detail": "Goteiras por toda parte."
+    },
+    {
+      "name": "Casa das Cartas",
+      "terrain": "alley",
+      "detail": "Pilhas de papel."
+    },
+    {
+      "name": "Ilha do Náufrago",
+      "terrain": "dock",
+      "detail": "Uma fogueira acesa."
+    }
+  ]
+}

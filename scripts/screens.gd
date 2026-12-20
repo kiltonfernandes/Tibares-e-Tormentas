@@ -21,23 +21,23 @@ func draw_menu():
 	var bob=0 if slow_motion else 3*sin(clock*1.4)
 	var intro=1.0 if slow_motion else smoothstep(0,.56,elapsed)
 	draw_texture_rect(LOGO,Rect2(20,17+bob-12*(1-intro),526,263),false)
-	var y=290
-	var items=[["O Troco que Fugiu","campaign",0],["One-shot","start",1],["Opções","settings",2],["Créditos","credits",14],["Sair","quit",3]]
+	var y=270
+	var items=[["Malpetrim","harbor",14],["O Troco que Fugiu","campaign",0],["One-shot","start",1],["Opções","settings",2],["Créditos","credits",14],["Sair","quit",3]]
 	if not checkpoint.is_empty():
 		items.push_front(["Continuar campanha","continue",12])
 	for i in items.size():
 		var item=items[i]
-		var rt=Rect2(65,y+i*60,403,51)
+		var rt=Rect2(65,y+i*55,403,48)
 		var on=hot(rt,item[1])
 		var chosen=on or i==0 and mouse_mode and over==""
 		var bg=Color("155657f7") if chosen else Color("0b222ce9")
 		panel(rt,bg,GOLD if chosen else Color("87744e"))
-		icon(item[2],rt.position.x+12,rt.position.y+3,44)
+		icon(item[2],rt.position.x+12,rt.position.y+2,42)
 		txt(item[0],rt.position.x+72,rt.position.y+34,24,GOLD if chosen else CREAM,302,0,BOLD)
 		if chosen:
 			diamond(Vector2(rt.end.x-21,rt.get_center().y),7,GOLD)
 			diamond(Vector2(rt.end.x-21,rt.get_center().y),3,DARK)
-	tag("V2.0    /    "+("A para escolher   ·   View para tela cheia" if gamepad else "Enter para escolher   ·   F11 para tela cheia"),66,690,17,CREAM,463)
+	tag("V3.0    /    "+("A para escolher   ·   View para tela cheia" if gamepad else "Enter para escolher   ·   F11 para tela cheia"),66,690,17,CREAM,463)
 
 func draw_book():
 	backdrop("map",.51)
@@ -184,6 +184,9 @@ func draw_end():
 	if not won:button(Rect2(126,592,325,52),"Tentar de novo","retry",5,true)
 	elif campaign:button(Rect2(126,592,325,52),"Ver créditos","credits",15,true)
 	else:button(Rect2(126,592,325,52),"Repetir semente","replay",1,true)
+	if encounter=="city":
+		button(Rect2(470,592,329,52),"Voltar à cidade","habandon",3)
+		return
 	button(Rect2(470,592,329,52),"Nova one-shot","start",0)
 	button(Rect2(818,592,332,52),"Menu principal","menu",3)
 

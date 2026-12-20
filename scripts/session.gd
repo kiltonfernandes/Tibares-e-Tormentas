@@ -1,6 +1,19 @@
 extends "res://scripts/skin.gd"
 
-const SAVE="user://malpetrim-v2.json"
+const PREVIOUS="user://malpetrim-v2.json"
+const SAVE="user://malpetrim-v3.json"
+var world:Dictionary={"rep":0,"day":1,"night":false,"bag":{},"buildings":{},"place":0,"log":[]}
+var modules:Dictionary={}
+var city:=false
+func init_harbor():
+	pass
+func city_outcome(_win:bool):
+	pass
+func track_encounter():
+	if not modules.has("bestiary"):return
+	for foe in enemies:
+		if foe.get("is_enemy",false):modules.bestiary.record(self,foe,not _alive(foe))
+
 const NAMES=["Ciro","Téo","Lina","Eron"]
 const TITLES=["A gorjeta","Correria na feira","O barqueiro","O Cofre Faminto","Sobremesa"]
 const AREAS=["Taverna da Benta","Mercado do Sino","Cais das Lanternas","Armazém da Alfândega","Taverna da Benta"]
@@ -77,7 +90,14 @@ func reset_squad():
 func hero_at(i:int)->Dictionary:
 	var spec=opts[i].duplicate(true)
 	spec.level=lv
-	return roster.hero(i,int(race_ids[i]),int(class_ids[i]),spec)
+	var u=roster.hero(i,int(race_ids[i]),int(class_ids[i]),spec)
+	if city:
+		if modules.has("academy"):modules.academy.apply(self,i,u)
+		if modules.has("items"):modules.items.apply(self,i,u)
+		u.hp=0 if spec.get("fallen",false) else maxi(1,u.max_hp-int(spec.get("hp_loss",0)))
+		u.mp=maxi(0,u.max_mp-int(spec.get("mp_loss",0)))
+		u.sick=spec.get("ailment","")=="Veneno"
+	return u
 
 func problems(i:int)->String:
 	var msg=roster.requirement(int(race_ids[i]),int(class_ids[i]),lv,int(opts[i].subclass))
@@ -99,16 +119,19 @@ func _ready():
 	char_db=roster.db
 	reset_squad()
 	if not test_mode:read_save()
+	init_harbor()
 	audio.volumes(mv*.1,sv*.1)
 	audio.theme("menu")
 	queue_redraw()
 
 func read_save():
-	if not FileAccess.file_exists(SAVE):return
+	var path=SAVE if FileAccess.file_exists(SAVE) else PREVIOUS
+	if not FileAccess.file_exists(path):return
 	var json=JSON.new()
-	if json.parse(FileAccess.get_file_as_string(SAVE))!=OK or not json.data is Dictionary:return
+	if json.parse(FileAccess.get_file_as_string(path))!=OK or not json.data is Dictionary:return
 	var data=json.data
-	if data.get("version",0)!=2:return
+	if int(data.get("version",0)) not in [2,3]:return
+	if data.get("world") is Dictionary:world.merge(data.world,true)
 	mv=clampi(int(data.get("music",6)),0,10)
 	sv=clampi(int(data.get("effects",8)),0,10)
 	slow_motion=data.get("motion",false)
@@ -138,7 +161,7 @@ func save():
 	if f==null:
 		toast("Não foi possível gravar o progresso.")
 		return
-	f.store_string(JSON.stringify({"version":2,"checkpoint":checkpoint,"loadout":loadout,"xp":xp,"coins":coins,"music":mv,"effects":sv,"motion":slow_motion,"history":history}))
+	f.store_string(JSON.stringify({"version":3,"world":world,"checkpoint":checkpoint,"loadout":loadout,"xp":xp,"coins":coins,"music":mv,"effects":sv,"motion":slow_motion,"history":history}))
 	f.flush()
 	var ok=f.get_error()==OK
 	f.close()
@@ -164,6 +187,7 @@ func autosave():
 	save()
 
 func resume_game():
+	city=false
 	campaign=true
 	var cp=checkpoint
 	apply_squad(cp)
@@ -207,6 +231,7 @@ func go(key:String):
 	queue_redraw()
 
 func setup_group(is_campaign:bool):
+	city=false
 	reset_squad()
 	campaign=is_campaign
 	if not campaign and valid_squad(loadout):apply_squad(loadout)
@@ -340,6 +365,10 @@ func _fx(a:Vector2i,b:Vector2i,kind:String,amount:String):
 	audio.sfx(kind)
 
 func _finish(win:bool):
+	if city:
+		city_outcome(win)
+		return
+	if win:track_encounter()
 	won=win
 	enemy_pending=false
 	if not win:

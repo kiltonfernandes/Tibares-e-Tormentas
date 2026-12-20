@@ -86,8 +86,8 @@ func _new_battle() -> void:
 	_build_grid()
 	for i in range(party.size()):
 		var hero := party[i]
-		hero.hp = hero.max_hp
-		hero.mp = hero.max_mp
+		hero.hp = hero.hp if encounter=="city" else hero.max_hp
+		hero.mp = hero.mp if encounter=="city" else hero.max_mp
 		hero.position = Vector2i(0, 2 + i)
 		hero.moved = false
 		hero.acted = false
@@ -111,6 +111,22 @@ func _new_battle() -> void:
 		_spawn_foe("Troco", Vector2i(6, 6), 13, 11, 3, 5, 3, 1, true)
 		_spawn_foe("Gorjeta", Vector2i(6, 1), 13, 11, 3, 5, 3, 1, true)
 		_log("O fecho está solto! O Cofre perde 4 de CA." if approach == "weak" else ("O barqueiro deixou o grupo em posição de flanco." if approach == "boat" else "O Cofre avista vocês na porta. Vigiem o chão!"))
+	elif encounter=="city":
+		var rank := maxi(0, int(party[0].level)-1)
+		var threat := clampi(int(story.get("difficulty",1)),1,5)-1
+		for i in mini(5,story.foes.size()):
+			var leader:bool = i==0 and story.get("boss",false)
+			var shoot:bool = not leader and i%3==0
+			_spawn_foe(story.foes[i], Vector2i(6+i%2,1+i), 10 + 2*i + rank + threat*3 + (18+rank if leader else 0),
+				10 + rank/4 + i%3 + threat/2, 3 + rank/4 + threat/2, 4 + rank/3 + threat + int(leader),
+				3, 3 if shoot else 1)
+			var unit:=enemies.back() as Dictionary
+			unit.level = rank + 1 + threat
+			unit.elite = leader
+			unit.initiative += rank/5
+			if leader:
+				unit["class"] = "Chefe"
+		_log("Ameaça %d · %s" % [threat+1,story.get("goal","Vença os inimigos.")])
 	else:
 		# One-shot tiers mirror player level without scaling away gear or racial bonuses.
 		var level := clampi(int(party[0].get("level", 1)), 1, 30)

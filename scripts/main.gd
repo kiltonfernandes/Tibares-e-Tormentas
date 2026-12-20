@@ -1,4 +1,4 @@
-extends "res://scripts/screens.gd"
+extends "res://scripts/harbor.gd"
 
 var controller_delay:=0.0
 var focus_action:=""
@@ -37,6 +37,7 @@ func _draw():
 	blocked=pause_page!=""
 	draw_rect(SCREEN,INK)
 	match mode:
+		"hub":draw_hub()
 		"menu":draw_menu()
 		"book":draw_book()
 		"setup","rest":draw_setup()
@@ -208,6 +209,7 @@ func back():
 		grid_focus=false
 		selection=""
 		focus=return_focus
+	elif mode=="hub":hback()
 	elif mode=="sheet":
 		apply_squad(old_state)
 		go(after_edit)
@@ -222,7 +224,8 @@ func fullscreen():
 	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if full else DisplayServer.WINDOW_MODE_FULLSCREEN)
 
 func step_page(shift:int):
-	if mode=="catalog" and pause_page=="":
+	if mode=="hub" and pause_page=="":hstep(shift)
+	elif mode=="catalog" and pause_page=="":
 		catalog_page=clampi(catalog_page+shift,0,maxi(0,ceili(catalog_ids.size()/12.0)-1))
 		if not catalog_ids.is_empty():candidate=catalog_ids[catalog_page*12]
 		focus=groups().size()
@@ -232,7 +235,16 @@ func step_page(shift:int):
 
 func _on_button(a:String):
 	if not test_mode:audio.sfx("ok")
+	if a.begins_with("v:"):
+		haction(a.trim_prefix("v:"))
+		return
 	match a:
+		"harbor":enter_hub()
+		"hback":hback()
+		"hhome":hopen("home")
+		"hprev":hstep(-1)
+		"hnext":hstep(1)
+		"habandon":city_return(false)
 		"start":setup_group(false)
 		"campaign":go("book")
 		"prepare":setup_group(true)
@@ -254,6 +266,7 @@ func _on_button(a:String):
 			_make_party()
 			go(after_edit)
 			if after_edit=="rest":autosave()
+			if city:city_save()
 		"race","class","gear","feat","subclass":choose(a)
 		"rename":
 			name_buf=opts[slot].name
@@ -295,7 +308,8 @@ func _on_button(a:String):
 		"replay":_create_story(seed_value)
 		"retry":
 			overlay("")
-			start_fight()
+			if city:city_start()
+			else:start_fight()
 		"next","prev":step_page(1 if a=="next" else -1)
 		"credits","settings":
 			overlay_from=pause_page
@@ -307,7 +321,9 @@ func _on_button(a:String):
 			slow_motion=not slow_motion
 			save()
 		"back","close","cancel":back()
-		"menu":go("menu")
+		"menu":
+			if city and mode in ["battle","end"]:city_return(false)
+			else:go("menu")
 		"quit":close_game()
 		_:
 			if a.begins_with("trial_"):
