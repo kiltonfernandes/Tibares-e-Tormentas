@@ -63,6 +63,7 @@ const FRAMES := [
 ]
 
 func _body_id(u:Dictionary) -> int:
+	if u.has("bestiary_sprite"): return clampi(int(u.bestiary_sprite),0,BOUNDS.size()-1)
 	var npc := str(u.get("npc", "")).to_lower()
 	if NPC.has(npc): return NPC[npc]
 	if u.get("is_boss", false): return 7

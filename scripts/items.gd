@@ -218,7 +218,7 @@ func _detail(c,id:String,personal:bool):
 		c.option(("Gravar em " if d.category=="rune" else "Equipar em ")+c.party[owner].name,"dress|"+id,ICON[d.category],qty>0 and old!=id,"O equipamento anterior volta para "+source+".")
 	c.option("Guardar no baú" if personal else "Passar para "+c.party[owner].name,"move|"+id,12,qty>0)
 	if qty>1:c.option("Transferir as %d unidades"%qty,"all|"+id,12)
-	c.option("Trocar herói","hero",13,not personal,"Para dividir a bolsa pessoal, passe o item pelo baú.")
+	if not personal:c.option("Trocar herói","hero",13,true,"Compare a peça com a de outro herói.")
 	if d.has("recipe"):c.option("Conferir receita","open|recipe|"+id,14)
 
 func view(c,p:String):
@@ -233,7 +233,7 @@ func view(c,p:String):
 			var d=db[id]
 			var job=d.recipe.station
 			var issue=missing(c,id)
-			var capability="Receita pronta. Os materiais saem do baú." if issue.is_empty() else issue
+			var capability=("Receita pronta. " if issue.is_empty() else issue+" ")+d.desc
 			c.hpage(d.name,"%s   /   %s   /   %s"%[RECIPES[job],GRADES[int(d.rarity)],_rank_line(c,job)],capability,ICON[d.category],"market")
 			c.canvas=true
 			c.option("Produzir 1 unidade","make|"+id,CRAFT_ICON[job],issue.is_empty(),d.desc)
@@ -246,7 +246,17 @@ func view(c,p:String):
 			var ids=sorted_ids(store)
 			var extra="Os materiais das receitas devem ficar no baú. Consumíveis vão primeiro da bolsa de quem está agindo e depois do baú."
 			if ids.is_empty():extra="Nenhum item encontrado. Mude o filtro ou traga materiais de uma expedição."
-			c.hpage(("Bolsa de "+name_text) if personal else "Baú do grupo","%s   ·   %d tipos   /   %s"%[LABEL[FILTER[filter_id]],ids.size(),ORDER[sort_id]],extra+"\n\nSelecione um item para comparar, equipar ou transferir.\n\nHerói atual\n"+name_text,12,"market")
+			var detail=extra+"\n\nSelecione um item para comparar, equipar ou transferir.\n\nHerói atual\n"+name_text
+			var marked=c.hint.get_slice("|",3) if c.hint.begins_with("open|show|") else ""
+			var icon=12
+			if marked in ids:
+				var d=db[marked]
+				icon=ICON[d.category]
+				detail=d.name+"   ·   "+GRADES[int(d.rarity)]+"\n"+d.desc+"\n\n"
+				if d.category in GEAR:
+					detail+="Ao equipar em "+name_text+"\n"+stats_text(marked,c.opts[owner].equipped.get(d.category,""))+"\n\n"
+				detail+="Valor base · %d tibares"%d.price
+			c.hpage(("Bolsa de "+name_text) if personal else "Baú do grupo","%s   ·   %d tipos   /   %s"%[LABEL[FILTER[filter_id]],ids.size(),ORDER[sort_id]],detail,icon,"market")
 			c.option("Filtro · "+LABEL[FILTER[filter_id]],"filter",14)
 			c.option("Ordem · "+ORDER[sort_id],"order",0)
 			c.option("Herói · "+name_text,"hero",13)
@@ -283,6 +293,7 @@ func act(c,a:String):
 	_prepare(c)
 	var fields=a.split("|")
 	var personal=c.hsub.begins_with("show|pouch|")
+	if fields[0] in ["hero","filter","order","pick","make","gather"] and a!="gather|hunt":c.focus_action="v:"+a
 	match fields[0]:
 		"open":
 			if fields[1] in ["pouch","vault"]:filter_id=0
@@ -310,6 +321,13 @@ func act(c,a:String):
 
 # Miniaturas originais em grade de 12 pixels. O esmalte assume a cor da raridade.
 const SIGILS={
+	"bow":["....#....#..","...#g###.##.","..#bgggg#w#.",".#b#..##g##.","#b#...#sb#..","##...#s#b#..","....#s#.#g#.","...#s#..#g#.","..#s#...#g#.",".#s#...#g#..","#b#...#b#...",".#...###...."],
+	"staff":[".......###..","......#gww#.",".....#gsbsg#",".....#gsssg#","......#ggg#.",".....#gg##..","....#gb#....","...#gb#.....","..#gb#......",".#gb#.......","#gb#........","##.........."],
+	"fish":["............","....###.....","...#sgb##...","..#sssss#..#",".#wgwwsss##s","#ww#ggsssssb","#wwwwssss##s",".#sssbb##..#","..####sb#...","......##....","............","............"],
+	"herb":[".....##.....","....#ws#.###","....#ws##ws#","##..#sb#wsb#","#w##.##ssb#.","#wws#.#bb#..",".#bsb#gb#...","..###g##....","...#g#......","..#g#.......",".#g#........",".##........."],
+	"wood":["........##..",".......#gg#.","......#gwgb#",".....#gsbbb#","....#gsbbg#.","...#gsbbg#..","..#gsbbg#...",".####bg#....","#gwwg##.....","#gssg#......",".#gg#.......","..##........"],
+	"pearl":["....####....","..##wwss##..",".#wwssssss#.",".#wwssggss#.","#wwssgggssb#","#wssssssssb#","#wsssssssbb#","#sssssssbbb#",".#ssssbbbb#.",".#ssbbbbgw#.","..##bbgg##..","....####...."],
+	"crystal":[".....##.....","....#ww#....","...#wwws#...","..#wwgsbs#..",".#wwsgsbbs#.",".#wssgsbbb#.",".#wssgsbbb#.",".#sssgsbbb#.","..#ssgsbb#..","...#sgsb#...","....#gs#....",".....##....."],
 	"weapon":["..........##",".........#w#","........#ws#",".......#ws#.","......#ws#..","..#..#ws#...","..#g#ws#....","...#gg#.....","..#b##g#....",".#b#..##....","#g#.........","##.........."],
 	"armor":["...######...","..#s#..#s#..",".#wsb##bsw#.","#wsssggsssw#","#ssggssggss#","#gs#sggs#sg#",".##swssws##.","..#sswwss#..","..#bsggsb#..","..#gggggg#..","..#ssbbss#..","...######..."],
 	"accessory":["....####....","...#gwwg#...","..#gwsssg#..","..#gsbssg#..","...#gbbg#...",".###gggg###.","#gwg####gwg#","#gb#....#bg#","#gg#....#gg#",".#gg####gg#.","..#gggggg#..","...######..."],
@@ -318,8 +336,14 @@ const SIGILS={
 	"consumable":["....####....","...#gggg#...","...#bbbb#...","....#ws#....","...#w..s#...","..#w....s#..",".#wggggggs#.","#wsswsssssb#","#swwssssssb#","#ssssssssbb#",".#ssssbbbb#.","..########.."]
 }
 
-func _seal(c,kind:String,pos:Vector2,scale:int,tint:Color):
-	var pattern=SIGILS[kind]
+func _seal(c,kind:String,pos:Vector2,scale:int,tint:Color,id:String=""):
+	var pattern=SIGILS.get(id,SIGILS[kind])
+	if id=="herb":tint=Color("7bbf53")
+	if id=="fish":tint=Color("38bad2")
+	if id=="wood":tint=Color("ac6a37")
+	if id=="potion":tint=Color("ea5563")
+	if id=="ether":tint=Color("569afd")
+	if id=="antidote":tint=Color("49c393")
 	var palette={"#":Color("030c16"),"w":Color("fbf8da"),"g":Color("ecac45"),"s":tint,"b":tint.darkened(.48)}
 	for y in pattern.size():
 		for x in pattern[y].length():
@@ -352,7 +376,7 @@ func paint(c,r:Rect2):
 			var col=Color(COLORS[int(d.rarity)]) if id!="" else c.RIM
 			c.panel(rect,c.PANEL,c.GOLD if on else col)
 			var p=rect.position
-			_seal(c,key,p+Vector2(13,17),5,col)
+			_seal(c,key,p+Vector2(13,17),5,col,id)
 			c.tag(LABEL[key].to_upper(),p.x+84,p.y+33,16,c.MUTED)
 			c.tag(d.get("name","Livre"),p.x+84,p.y+64,22,col if id!="" else c.MUTED,235)
 			var hint="Devolver ao baú" if on else (stats_text(id) if id!="" else "Equipe pelo baú ou pela bolsa")
@@ -362,7 +386,7 @@ func paint(c,r:Rect2):
 	var piece=db[id]
 	var col=Color(COLORS[int(piece.rarity)])
 	c.panel(Rect2(x+16,y+18,127,127),c.INK,col,true)
-	_seal(c,piece.category,Vector2(x+31,y+33),8,col)
+	_seal(c,piece.category,Vector2(x+31,y+33),8,col,id)
 	c.tag(LABEL[piece.category].to_upper()+"    /    "+GRADES[int(piece.rarity)].to_upper(),x+172,y+49,17,col)
 	c.title(piece.name,x+172,y+91,32,c.CREAM,486)
 	var values=stats_text(id) if piece.category in GEAR else "Valor base · %d tibares"%piece.price
@@ -378,7 +402,7 @@ func paint(c,r:Rect2):
 			var enough=have>=need[ingredient]
 			var yy=y+227+51*n
 			c.draw_rect(Rect2(x+18,yy,654,46),c.PANEL)
-			_seal(c,db[ingredient].category,Vector2(x+32,yy+5),3,Color(COLORS[int(db[ingredient].rarity)]))
+			_seal(c,db[ingredient].category,Vector2(x+32,yy+5),3,Color(COLORS[int(db[ingredient].rarity)]),ingredient)
 			c.txt(db[ingredient].name,x+86,yy+31,21,c.CREAM)
 			c.tag("%d   /   %d"%[have,need[ingredient]],x+643,yy+31,20,c.MINT if enough else c.RED,150,2)
 			n+=1

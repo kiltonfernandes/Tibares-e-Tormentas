@@ -25,6 +25,14 @@ func run():
 	root.add_child(g)
 	g.enter_hub()
 	var m=g.modules.contracts
+	for n in range(1,101):
+		var b={"seed":n,"offers":[]}
+		var names={}
+		for j in 7:
+			var offer=m._issue(b,j,{})
+			b.offers.append(offer)
+			names[offer.title]=true
+		expect(names.size()==7,"repeated offer")
 	for i in [2,3,0,1,4,5,6]:
 		g.hopen("contracts","read"+str(i))
 		var q=g.world.contracts.offers[i]

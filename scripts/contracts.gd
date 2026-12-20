@@ -9,7 +9,7 @@ var master=Master.new()
 
 func setup(c):
 	if not c.world.has("contracts"):
-		c.world.contracts={"seed":c.rng.randi_range(1,90000000),"offers":[],"archive":[],"rumor":false,"trust":0}
+		c.world.contracts={"seed":c.rng.randi_range(1,90000000),"offers":[],"archive":[],"rumor":false}
 	var b=c.world.contracts
 	while b.offers.size()<7:b.offers.append(_issue(b,b.offers.size(),{}))
 
@@ -18,7 +18,13 @@ func _issue(b,i:int,old:Dictionary):
 	var linked=i==0 and (number-1)%3!=0
 	var kind=Master.KINDS[i-1] if i>0 and i<6 else ""
 	var key=int(b.seed)+number*731+i*104729
-	var q=master.generate(key,kind,old.client if linked else "",key%16 if i==6 else key%6,old.title if linked else "")
+	# Never offer a second copy of an open plot, including the one just paid.
+	var reserved={}
+	for existing in b.offers:reserved[existing.title]=true
+	var q={}
+	for attempt in 64:
+		q=master.generate(key+attempt,kind,old.client if linked else "",key%16 if i==6 else key%6,old.title if linked else "")
+		if not reserved.has(q.title):break
 	q.merge({"number":number,"stage":0,"extra":false,"roll":"","route":"","packs":0,"danger":2 if i==6 else 1})
 	return q
 
@@ -63,7 +69,8 @@ func view(c,p:String):
 	if q.stage>=2:info=q.roll+"\n"+q.twist+"\n\nObjetivo  ·  "+q.goal+"."
 	var pay="\n\n%d tibares  ·  %d XP"%[_gold(c,q),30+10*int(q.danger)]
 	if q.extra:pay+="  •  Extra incluso"
-	var sub=LABELS[i]+(" %d/3"%((int(q.number)-1)%3+1) if i==0 else "")+"   /   "+q.location+"   /   "+q.kind.capitalize()
+	var sub=LABELS[i]+(" %d/3"%((int(q.number)-1)%3+1) if i==0 else "")+"   /   "+q.location
+	if i==0 or i==6:sub+="   /   "+q.kind.capitalize()
 	c.hpage(q.title,sub,info+pay,14,"port" if q.terrain=="dock" else "tavern")
 	if q.stage==0:
 		c.option("Aceitar  ·  "+q.goal,"accept",0)
