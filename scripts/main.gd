@@ -127,8 +127,8 @@ func _draw_menu() -> void:
 	_button(Rect2(42, 240, 324, 50), "JOGAR ONE-SHOT", "start")
 	_button(Rect2(42, 307, 324, 45), "CAMPANHA · expansão futura", "campaign", false)
 	_button(Rect2(42, 369, 324, 45), "SAIR", "quit")
-	_label("V1.0 alpha.3", Vector2(204, 470), 14, CREAM, HORIZONTAL_ALIGNMENT_CENTER)
-	_label("Teclado · controle · mouse", Vector2(204, 497), 14, CREAM, HORIZONTAL_ALIGNMENT_CENTER)
+	_label("V1.0 alpha.4", Vector2(204, 470), 14, CREAM, HORIZONTAL_ALIGNMENT_CENTER)
+	_label("F11 / View: tela cheia", Vector2(204, 497), 14, CREAM, HORIZONTAL_ALIGNMENT_CENTER)
 
 func _city_backdrop() -> void:
 	draw_rect(Rect2(0,0,960,540), Color("20233c"))
@@ -653,8 +653,13 @@ func _input(event:InputEvent)->void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		key=event.keycode
 	elif event is InputEventJoypadButton and event.pressed:
-		key={JOY_BUTTON_A:KEY_ENTER,JOY_BUTTON_B:KEY_ESCAPE,JOY_BUTTON_DPAD_UP:KEY_UP,JOY_BUTTON_DPAD_DOWN:KEY_DOWN,JOY_BUTTON_DPAD_LEFT:KEY_LEFT,JOY_BUTTON_DPAD_RIGHT:KEY_RIGHT}.get(event.button_index,0)
+		key={JOY_BUTTON_A:KEY_ENTER,JOY_BUTTON_B:KEY_ESCAPE,JOY_BUTTON_BACK:KEY_F11,JOY_BUTTON_DPAD_UP:KEY_UP,JOY_BUTTON_DPAD_DOWN:KEY_DOWN,JOY_BUTTON_DPAD_LEFT:KEY_LEFT,JOY_BUTTON_DPAD_RIGHT:KEY_RIGHT}.get(event.button_index,0)
 	if key==0:return
+	if key==KEY_F11:
+		var fullscreen := DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if fullscreen else DisplayServer.WINDOW_MODE_FULLSCREEN)
+		queue_redraw()
+		return
 	if key==KEY_ESCAPE:
 		if grid_focus:
 			grid_focus=false
