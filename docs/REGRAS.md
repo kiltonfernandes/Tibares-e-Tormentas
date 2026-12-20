@@ -1,4 +1,6 @@
-# Fichas e combate em Tibares & Tormentas 2
+# Fichas e combate em Tibares & Tormentas 3
+
+Consulte o [guia de Malpetrim](GUIA_V3.md) para os sistemas de treino, itens e progressão da companhia. O [roteiro de verificação](BACKLOG_V3.md) descreve as regras de linhagem, domínio, elementos e efeitos de terreno nos itens 081 a 100.
 
 ## Primeira mesa
 

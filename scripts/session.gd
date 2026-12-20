@@ -124,8 +124,8 @@ func _ready():
 	audio.theme("menu")
 	queue_redraw()
 
-func read_save():
-	var path=SAVE if FileAccess.file_exists(SAVE) else PREVIOUS
+func read_save(current:String=SAVE,previous:String=PREVIOUS):
+	var path=current if FileAccess.file_exists(current) else previous
 	if not FileAccess.file_exists(path):return
 	var json=JSON.new()
 	if json.parse(FileAccess.get_file_as_string(path))!=OK or not json.data is Dictionary:return
@@ -137,14 +137,14 @@ func read_save():
 	slow_motion=data.get("motion",false)
 	xp=int(data.get("xp",0))
 	coins=int(data.get("coins",0))
-	history=data.get("history",{})
+	if data.get("history") is Dictionary:history=data.history
 	if valid_squad(data.get("loadout",{})):loadout=data.loadout
 	var cp=data.get("checkpoint",{})
-	if valid_squad(cp) and cp.get("stage","") in ["dialog","map","check","battle","rest"] and int(cp.get("chapter",-1)) in range(5):
+	if valid_squad(cp) and cp.has_all(["page","seed","first","approach","fee","roll","bonus","dc","actor","note","route","earned"]) and cp.get("stage","") in ["dialog","map","check","battle","rest"] and int(cp.get("chapter",-1)) in range(5):
 		checkpoint=cp
 
 func valid_squad(cp)->bool:
-	if not cp is Dictionary:return false
+	if not cp is Dictionary or typeof(cp.get("level")) not in [TYPE_INT,TYPE_FLOAT]:return false
 	for k in ["races","classes","opts"]:
 		if not cp.get(k) is Array or cp[k].size()!=4:return false
 	for i in 4:
@@ -157,7 +157,10 @@ func valid_squad(cp)->bool:
 
 func save():
 	if test_mode:return
-	var f=FileAccess.open(SAVE+".tmp",FileAccess.WRITE)
+	write_save(SAVE)
+
+func write_save(path:String):
+	var f=FileAccess.open(path+".tmp",FileAccess.WRITE)
 	if f==null:
 		toast("Não foi possível gravar o progresso.")
 		return
@@ -165,7 +168,7 @@ func save():
 	f.flush()
 	var ok=f.get_error()==OK
 	f.close()
-	if not ok or DirAccess.rename_absolute(SAVE+".tmp",SAVE)!=OK:toast("Falha ao atualizar o salvamento.")
+	if not ok or DirAccess.rename_absolute(path+".tmp",path)!=OK:toast("Falha ao atualizar o salvamento.")
 
 func squad_data():
 	return {"races":race_ids.duplicate(),"classes":class_ids.duplicate(),"opts":opts.duplicate(true),"level":lv}
@@ -208,6 +211,9 @@ func resume_game():
 	if cp.stage=="battle":start_fight()
 	else:go(cp.stage)
 
+func harbor_music()->String:
+	return "port"
+
 func go(key:String):
 	mode=key
 	focus=0
@@ -224,7 +230,8 @@ func go(key:String):
 		"menu","book","credits":song="menu"
 		"dialog","check":
 			song=["tavern","market","port","boss","victory"][chapter]
-		"map","rest":song="port"
+		"map","rest","lengths":song="port"
+		"hub":song=harbor_music()
 		"battle":song="boss" if encounter=="boss" else "battle"
 		"end":song="victory" if won else "defeat"
 	audio.theme(song)

@@ -24,14 +24,17 @@ run_godot() {
 import pathlib, re, sys
 log = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8", errors="replace")
 log = re.sub(r"\x1b\[[0-9;]*[mK]", "", log)
-errors = [line for line in log.splitlines() if re.match(r"^\s*SCRIPT ERROR:", line)]
+errors = [line for line in log.splitlines() if re.match(r"^\s*(?:SCRIPT ERROR|ERROR):", line)]
 if errors:
     sys.exit("Erro de GDScript durante a compilação ou o teste. " + errors[0].strip())
 PY
 }
 
 run_godot --path "$ROOT" --editor --import --quit
-run_godot --path "$ROOT" --script tests/smoke.gd
+for suite in tests/*.gd; do
+    echo "Teste de projeto: $suite"
+    run_godot --path "$ROOT" --script "$suite"
+done
 run_godot --path "$ROOT" --export-release "Windows Desktop" "$EXE"
 test -s "$EXE"
 # Repetir os testes com os recursos do EXE, longe do projeto e do seu cache.
@@ -66,14 +69,17 @@ PRIMEIRA SESSÃO
 Em O Troco que Fugiu, quatro aventureiros tentam recuperar as moedas que
 escaparam de uma taverna em Malpetrim. A campanha para iniciantes salva o
 progresso por etapa. Quando voltar, retome do último ponto salvo.
-Para jogar uma história gerada pelo mestre, escolha o modo One-shot.
+Uma One-shot tem 1, 2 ou 4 episódios. O tempo sugerido é uma estimativa.
+Em Malpetrim, aceite um pedido no Mural de contratos. Para descansar,
+procure a Taverna. Veja o guia GUIA_V3.md para conhecer os outros serviços.
+A V3 importa o progresso da V2 e salva em um arquivo separado.
 
 CONTROLES
 
 Direcional do controle ou setas     Percorrer opções e casas
 A ou Enter                          Confirmar
 B                                   Voltar
-LB ou RB                            Alternar alvo
+LB ou RB                            Alternar alvo ou página
 Start ou Esc                        Pausar
 View ou F11                         Alternar tela cheia
 Mouse                               Apontar e clicar nas opções e casas
@@ -116,6 +122,7 @@ import hashlib, pathlib, sys, zipfile
 root, exe, out, tmp = map(pathlib.Path, sys.argv[1:])
 assets = root / 'assets'
 entries = {exe.name: exe, 'LICENSE.txt': root / 'LICENSE', 'licencas/ogl.txt': root / 'data/ogl.txt'}
+entries['GUIA_V3.md'] = root / 'docs/GUIA_V3.md'
 for name in ('LEIA-ME.txt', 'CREDITOS.txt', 'GODOT-LICENCAS.txt'):
     entries[name] = tmp / name
 for name in ('alegreya-OFL.txt', 'atkinsonhyperlegible-OFL.txt', 'pixelifysans-OFL.txt'):

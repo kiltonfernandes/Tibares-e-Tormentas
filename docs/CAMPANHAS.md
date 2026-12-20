@@ -16,44 +16,22 @@ O primeiro combate começa com o primeiro personagem. Para estrear, tente cercar
 
 ## Pontos de retorno
 
-O jogo grava o progresso em `user://malpetrim-v2.json`. A continuação de uma luta recomeça o confronto. Um desafio interrompido volta ao mapa de onde ele parte. É possível abrir uma sessão One-shot e continuar a campanha depois. Uma nova campanha pede confirmação antes de substituir a anterior.
+O jogo grava o progresso em `user://malpetrim-v3.json`. A continuação de uma luta recomeça o confronto. Um desafio interrompido volta ao mapa de onde ele parte. É possível abrir uma sessão One-shot e continuar a campanha depois. Uma nova campanha pede confirmação antes de substituir a anterior.
 
 Os diálogos, escolhas e passagens de ato ficam em [session.gd](../scripts/session.gd), os desafios em [trials.gd](../scripts/trials.gd) e as regras das lutas em [combat.gd](../scripts/combat.gd). A sessão procedural continua usando um gerador independente, com uma semente por história.
 
-## Formato proposto para um pacote de campanha
+## Pedidos paralelos e expansões
 
-```json
-{
-  "id": "campanha_original_01",
-  "format_version": 1,
-  "title": "Nome da expansão",
-  "required_game_version": "1.0.0",
-  "start_act": "a1",
-  "acts": [
-    {
-      "id": "a1",
-      "story": {
-        "title": "Primeiro contrato",
-        "client": "NPC original",
-        "location": "Local de criação própria",
-        "goal": "Objetivo",
-        "hook": "Gancho",
-        "twist": "Conflito",
-        "complication": "Escolha importante",
-        "dc": 11,
-        "terrain": "market",
-        "foes": ["Vigia", "Mercenário", "Capanga", "Batedor", "Líder"],
-        "reward": 30,
-        "ending": "Desfecho"
-      },
-      "on_win": "a2",
-      "on_loss": "a1"
-    }
-  ]
-}
-```
+Entre a taverna e o armazém, o mapa oferece um pedido a cada parada. A escolha fica registrada por ato. Um sucesso rende seis tibares ao concluir a campanha e o benefício exibido na tela. A travessia gratuita só se aplica à rota de barco. O bônus de acerto na feira pode se somar ao resultado da investigação inicial.
 
-Esse formato serve como proposta para expansões. A campanha atual usa o roteiro incluído no projeto. Um carregador de pacotes externos precisaria validar os identificadores de atos, os destinos e a versão mínima.
+Antes da batalha final, as Galerias da maré levam à companhia de Malpetrim. A incursão abre um andar se a cidade estiver sem galeria em curso. Se já houver uma, o progresso dessa galeria é preservado. Termine a exploração, volte à praça e retome a campanha para receber o bônus de quatro PV.
+
+O formato 1 amplia os pedidos dos três atos intermediários. Para usá-lo, crie a pasta `expansoes` ao lado da gravação e salve um arquivo JSON em UTF-8 seguindo [campaign_routes.json](../data/campaign_routes.json). Reinicie o jogo. Os novos pedidos entram no sorteio dos atos ainda sem desvio definido.
+
+- O documento tem `format` igual a 1, `campaign` igual a `troco` e uma lista `branches` com 1 a 60 entradas. O arquivo pode ter até 256 KiB.
+- Cada entrada inclui `act` (1, 2 ou 3), `ability` (0 a 5, de Força a Carisma), `title`, `hook`, `safe`, `risk`, `success` e `effect`.
+- Use `accuracy` ou `defense` na feira, `fare` no cais, `mana` ou `lock` no armazém. Os textos de contexto e sucesso aceitam 220 caracteres. Título e opções aceitam 48.
+- O jogo lê apenas dados. O pacote usa os atos, as regras e os efeitos existentes. Campanhas completas com mapas e atos externos ficam para uma versão futura.
 
 ## Princípios narrativos
 

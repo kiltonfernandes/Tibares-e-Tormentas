@@ -32,3 +32,8 @@ No Godot a tela inicial utiliza diretamente `hero-landscape.png` e `logo.png`. A
 O [tibar com dado vermelho](../assets/world/tibar.png) identifica a janela e o executável. A tela de abertura, os painéis da mesa e as fichas usam as cores da capa. A campanha acompanha o grupo da taverna ao mercado, ao cais e ao armazém, com uma ilustração de encerramento própria. Os fundos narrativos ficam em [world](../assets/world/).
 
 As [pranchas de personagens](../assets/actors/) contêm retratos, figuras de combate, poses, armas e dragões. Os quatro integrantes da capa possuem poses próprias. As demais combinações usam uma biblioteca compartilhada de corpos, armas, efeitos e cores. O tabuleiro é desenhado por código com variações para cada terreno. As imagens do jogo no README são capturas do Godot em 1280 × 720.
+
+
+## Praça de Malpetrim na V3
+
+A folha [services.png](../assets/world/services.png) reúne nove ilustrações em uma grade de três por três. A praça usa os ícones com rótulos legíveis e destaca a seleção com contorno e losango dourados. O último atalho recupera o ícone de pergaminho do jogo. As fachadas são desenhadas no Godot conforme a hora e o nível de reforma. As capturas do README mostram a janela de 1280 × 720.

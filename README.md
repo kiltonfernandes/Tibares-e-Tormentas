@@ -4,33 +4,46 @@
 
 # Tibares & Tormentas · Contos de Malpetrim
 
-**V2.0.0 · 20/12/2026 · Windows x64 · Godot 4.8 · Português do Brasil**
+**V3.0.8 · 20/12/2026 · Windows x64 · Godot 4.8 · Português do Brasil**
 
-**[Baixar o EXE portátil](https://github.com/kiltonfernandes/Tibares-e-Tormentas/releases/latest/download/Tibares-e-Tormentas-Windows-x64.exe)** · [ZIP com jogo, artes e música](https://github.com/kiltonfernandes/Tibares-e-Tormentas/releases/latest/download/Tibares-e-Tormentas-Windows-x64.zip) · [Todas as versões](https://github.com/kiltonfernandes/Tibares-e-Tormentas/releases) · [Changelog](#changelog)
+**[Baixar o EXE portátil](https://github.com/kiltonfernandes/Tibares-e-Tormentas/releases/latest/download/Tibares-e-Tormentas-Windows-x64.exe)** · [ZIP com jogo, guia, artes e música](https://github.com/kiltonfernandes/Tibares-e-Tormentas/releases/latest/download/Tibares-e-Tormentas-Windows-x64.zip) · [Todas as versões](https://github.com/kiltonfernandes/Tibares-e-Tormentas/releases) · [Changelog](#changelog)
 
-A conta chegou, a gorjeta calçou um par de botinas e saiu pela janela. E agora a dona da taverna quer saber quem vai atrás do dinheiro.
+[Guia para jogar](docs/GUIA_V3.md) · [150 tarefas da V3](docs/BACKLOG_V3.md) · [Testes por versão](docs/VALIDACAO_V3.md) · [Compilação](docs/BUILD_WINDOWS.md)
 
-![O grupo na taverna de Malpetrim](.github/screenshots/tavern.png)
+A gorjeta da Benta calçou um par de botinas e saiu pela janela. Se a turma quiser jantar de graça, vai ter que correr atrás do dinheiro. Em Malpetrim, dá para fazer carreira até depois de pagar a conta.
+
+![Malpetrim, com os serviços da cidade e a companhia](.github/screenshots/city.png)
 
 ## Primeira partida
 
-1. Abra o EXE no Windows de 64 bits. O motor e os recursos estão incorporados. Se preferir o ZIP, extraia a pasta antes de jogar.
-2. Escolha **O Troco que Fugiu**, depois **Montar o grupo** e **Começar sessão**. O grupo da capa já vem equipado. Você pode mudar cada ficha.
-3. Na feira, selecione **Mover** e escolha uma casa azul perto da primeira pilha de moedas. Use **Atacar** ou **Golpe pesado**. Quando o movimento e a ação terminam, o turno passa automaticamente.
-4. A campanha grava o progresso por etapa. **Continuar campanha** retoma o último ponto salvo, inclusive o início de uma batalha interrompida. Uma sessão One-shot usa uma formação separada.
+1. Abra o EXE no Windows de 64 bits. No ROG Ally, selecione o modo Gamepad e pressione View para tela cheia. O ZIP inclui o mesmo EXE, o guia, as artes, as músicas e as licenças.
+2. Para aprender o combate, escolha **O Troco que Fugiu**, depois **Montar o grupo** e **Começar sessão**. As quatro fichas iniciais já vêm equipadas.
+3. Na feira, selecione **Mover** e escolha uma casa azul perto da primeira pilha de moedas. Use **Atacar** ou **Golpe pesado**. Quando você completa o movimento e a ação, o turno passa automaticamente.
+4. Para manter uma equipe de uma sessão para a outra, abra **Malpetrim → Mural de contratos**. Experimente um pedido de investigação. Aceite, viaje até o destino, volte ao contrato, consiga uma pista e entregue o trabalho.
 
-O aplicativo é portátil e ainda não tem assinatura digital. O teste no ROG Ally físico está pendente. Os links do topo acompanham a última versão publicada pelo [processo de compilação e teste](https://github.com/kiltonfernandes/Tibares-e-Tormentas/actions/workflows/windows-build.yml).
+O executável é portátil e ainda não tem assinatura digital. A verificação de controle usa entradas simuladas. Falta testar o desempenho e os comandos no ROG Ally físico. Os downloads do topo acompanham a versão mais recente publicada pelo [GitHub Actions](https://github.com/kiltonfernandes/Tibares-e-Tormentas/actions/workflows/windows-build.yml).
 
-## Uma mesa, dois modos
+## Escolha sua mesa
 
 | Modo | O que esperar |
 | --- | --- |
-| **O Troco que Fugiu** | Campanha para iniciantes com duração estimada de 20 minutos, cinco atos, dois desafios opcionais, duas batalhas e escolhas que mudam o confronto final. |
-| **One-shot** | O mestre combina missão, contratante, local e complicação. Você escolhe entre investigar e negociar, rola um d20 e enfrenta três ou cinco adversários. Repita a mesma semente no fim da partida ou gere outra história. |
+| **Malpetrim** | Uma companhia persistente com quatro integrantes ativos, reserva na taverna, contratos, oficinas, comércio, caçadas e expedições. |
+| **O Troco que Fugiu** | Campanha de cinco atos para iniciantes, com duas batalhas, dois desafios, pedidos paralelos e uma incursão opcional. Reserve cerca de 20 minutos para a história principal. |
+| **One-shot** | Escolha um, dois ou quatro episódios, com estimativas de 15, 30 e 60 minutos. Escolha o caminho entre episódios, reencontre o contratante ou repita uma história pela semente. |
 
-![O combate no Mercado do Sino, com o caminho de Ciro selecionado](.github/screenshots/fight.png)
+Os três modos têm formações próprias e usam a mesma carteira de tibares. A V3 lê o progresso da V2 na primeira abertura, mantém o arquivo antigo e grava os próximos passos em `malpetrim-v3.json`. O botão **Continuar campanha** recupera a etapa mais recente. Uma luta interrompida na cidade ou campanha volta ao primeiro turno. A sequência de uma One-shot termina se você sair da mesa.
 
-Na grade isométrica de 8 × 8, a posição determina alcance, cobertura, linha de visão e flanqueamento. A ordem dos turnos fica no topo. As ações e os custos em PM aparecem à direita. A área inferior mostra a previsão de ataque ou movimento. Abra o diário para rever as jogadas.
+## Da praça às galerias
+
+| Viagens e investigação | Masmorras |
+| --- | --- |
+| ![Mapa dos primeiros destinos de Malpetrim](.github/screenshots/chart.png) | ![Salas e corredores de uma galeria](.github/screenshots/cave.png) |
+
+A viagem consome meio dia. Procure pistas nos 16 destinos e siga os corredores de galerias com até três andares. Uma passagem atrás do coral pode encurtar o caminho até o guardião. Ao voltar, use o que encontrou para fabricar peças ou vender materiais. A cidade tem oito estabelecimentos, cada um com quatro reformas. O bestiário guarda as fraquezas aprendidas em combate.
+
+![Combate no Mercado do Sino com a nova bolsa](.github/screenshots/fight.png)
+
+Na grade isométrica de 8 × 8, a posição determina alcance, cobertura, linha de visão e flanqueamento. O fogo consome o veneno para causar dano extra. A geada pode preparar um golpe pesado. Abra **Bolsa** para consumir um item ou **Diário de combate** para rever as jogadas.
 
 ## Personagens
 
@@ -58,12 +71,13 @@ Os volumes de música e efeitos podem ser ajustados separadamente em **Opções*
 
 - [Projeto Godot completo](https://github.com/kiltonfernandes/Tibares-e-Tormentas/archive/refs/heads/main.zip). Importe `project.godot` no Godot 4.8 e pressione F5. A área de referência é 1280 × 720 em 16∶9.
 - [Compilação e distribuição](docs/BUILD_WINDOWS.md). Execute `bash scripts/build_windows.sh` com o Godot e o modelo de exportação Windows x64 instalados. O pacote fica em `dist/windows/`.
+- [Validação da V3](docs/VALIDACAO_V3.md). A compilação percorre os testes da raiz de `tests/`. O teste gráfico de controle roda separadamente.
 - [Teste automatizado](tests/smoke.gd). O roteiro verifica requisitos das fichas, 400 sementes, os desafios, uma One-shot, as duas lutas da campanha, derrota, nova tentativa, salvamento e epílogo. Ele roda no projeto e nos recursos do EXE.
 - [Mesa e campanha](scripts/session.gd) · [Gerador de histórias](scripts/story_generator.gd) · [Combate](scripts/combat.gd) · [Tabuleiro](scripts/board.gd) · [Fichas](scripts/roster.gd) · [Áudio](scripts/music.gd).
 
 ## Mega Drive e RetroArch
 
-A [ROM de Mega Drive](builds/Tibares-e-Tormentas-MegaDrive.bin?raw=true) de 64 KiB foi preservada com seu [código em C](megadrive/). Essa edição histórica tem quatro personagens fixos e tabuleiro 6 × 6. Abra a ROM em um núcleo de Mega Drive. Start inicia ou encerra o turno, A investiga ou move, B negocia ou ataca, C usa o poder e o direcional seleciona a casa. A campanha e as mudanças da V2 pertencem à edição Godot para Windows.
+A [ROM de Mega Drive](builds/Tibares-e-Tormentas-MegaDrive.bin?raw=true) de 64 KiB foi preservada com seu [código em C](megadrive/). Essa edição histórica tem quatro personagens fixos e tabuleiro 6 × 6. Abra a ROM em um núcleo de Mega Drive. Start inicia ou encerra o turno, A investiga ou move, B negocia ou ataca, C usa o poder e o direcional seleciona a casa. A campanha e as mudanças das edições V2 e V3 pertencem à edição Godot para Windows.
 
 ## Identidade visual
 
@@ -89,6 +103,46 @@ Projeto independente de fã de Kilton Fernandes. O [código original](LICENSE) e
 Tormenta, Malpetrim e Holy Avenger pertencem aos seus respectivos titulares. O projeto não possui afiliação oficial. Antes de distribuir comercialmente, é preciso verificar as permissões para o cenário e as marcas. A [licença da Jambô](https://jamboeditora.com.br/licenca-aberta/) tem condições próprias.
 
 ## Changelog
+
+### 3.0.8 (20/12/2026) · Interface, compatibilidade e distribuição
+
+- Painel de Malpetrim com atalhos ilustrados, retratos, estado do grupo e ajuda contextual. Ajustes de foco, controle e avisos.
+- Leitura das gravações da V2, arquivo separado para a V3 e teste de migração em disco. O adiantamento da guilda de 55 tibares ocorre uma vez.
+- Exportação com todos os testes de projeto, verificação do pacote incorporado, guia no ZIP, hashes SHA-256 e inicialização do EXE no Windows antes da publicação.
+
+### 3.0.7 (20/12/2026) · Expedições e histórias
+
+- Oito roteiros de expedição, cem eventos com escolhas, torneio, invasão e desafio diário offline.
+- Seis pedidos paralelos para a campanha, galeria opcional e importação de novos pedidos em JSON. One-shots de um, dois ou quatro episódios com caminhos e contratante em comum.
+
+### 3.0.6 (20/12/2026) · Bestiário e taverna
+
+- Vinte criaturas em cinco famílias, variantes raras e veteranas, registros progressivos, espólios e contratos de caça.
+- Oito recrutas, trocas entre reserva e formação ativa, conversas, tratamento e descanso.
+
+### 3.0.5 (20/12/2026) · Treinamento e combate
+
+- Progressão individual, atributos, passivas, doze técnicas adicionais, domínio de classe e traços de linhagem.
+- Efeitos elementais no terreno, resistências, combinações, invocação, táticas dos adversários e fúria dos chefes.
+
+### 3.0.4 (20/12/2026) · Inventário e ofícios
+
+- Baú compartilhado, bolsas, comparação, seis raridades, 37 itens e quatro espaços de equipamento por integrante da companhia.
+- Coleta, pesca, mineração, caça, 29 receitas e quatro oficinas. Consumíveis disponíveis em combate.
+
+### 3.0.3 (20/12/2026) · Comércio e reformas
+
+- Oito estabelecimentos com cinco níveis, 32 reformas, estoque diário, venda, descontos por reputação e serviços de recuperação.
+
+### 3.0.2 (20/12/2026) · Exploração
+
+- Mapa com 16 destinos, viagens de dia e de noite, encontros, investigação e segredos.
+- Galerias por semente, salas interligadas, tesouros, armadilhas, enigmas, atalhos e guardiões.
+
+### 3.0.1 (20/12/2026) · Mestre e contratos
+
+- Mural, diário, cadeia principal e cinco tipos de trabalho. Pistas, risco extra e bilhete lacrado.
+- Gerador ampliado com 40 tramas, 50 contratantes, 25 motivações, 40 complicações, 30 reviravoltas e 40 desfechos.
 
 ### 2.0.0 (20/12/2026)
 

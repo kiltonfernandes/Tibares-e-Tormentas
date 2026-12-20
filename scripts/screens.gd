@@ -37,7 +37,7 @@ func draw_menu():
 		if chosen:
 			diamond(Vector2(rt.end.x-21,rt.get_center().y),7,GOLD)
 			diamond(Vector2(rt.end.x-21,rt.get_center().y),3,DARK)
-	tag("V3.0    /    "+("A para escolher   ·   View para tela cheia" if gamepad else "Enter para escolher   ·   F11 para tela cheia"),66,690,17,CREAM,463)
+	tag("V"+str(ProjectSettings.get_setting("application/config/version"))+"    /    "+("A para escolher   ·   View para tela cheia" if gamepad else "Enter para escolher   ·   F11 para tela cheia"),66,690,17,CREAM,463)
 
 func draw_book():
 	backdrop("map",.51)

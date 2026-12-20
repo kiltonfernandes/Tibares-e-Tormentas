@@ -1,7 +1,6 @@
 extends "res://scripts/routes.gd"
 
 var controller_delay:=0.0
-var focus_action:=""
 var overlay_from:=""
 var credit_kind:=""
 var closing:=false
@@ -68,7 +67,10 @@ func _draw():
 	if focus>=clickable_buttons.size():focus=0
 	if not clickable_buttons.is_empty():highlighted=over if mouse_mode else clickable_buttons[focus].action
 	if fade>0:draw_rect(SCREEN,Color(0.01,.067,.095,fade*2.8))
-	if notice_left>0:
+	if notice_left>0 and mode=="hub" and not blocked:
+		band(664,56)
+		tag(notice,640,699,19,GOLD,1200,1)
+	elif notice_left>0:
 		panel(Rect2(256,12,768,52),INK,COPPER)
 		tag(notice,640,45,20,CREAM,740,1)
 
@@ -99,7 +101,7 @@ func draw_overlay():
 			var keys=["potion","ether","antidote"]
 			for i in 3:
 				var count=modules.items.available(self,idx,keys[i])
-				var desc=["Poção   ·   +10 PV","Éter   ·   +5 PM","Antídoto   ·   Remover condições"][i]
+				var desc=modules.items.db[keys[i]].name+"   ·   "+["+10 PV","+5 PM","Remover condições"][i]
 				var useful=[u.hp<u.max_hp,u.mp<u.max_mp,u.poison+u.burn+u.rooted+u.slow+u.mark>0][i]
 				button(Rect2(335,253+75*i,610,59),desc+"     × "+str(count),"use_"+keys[i],[7,9,10][i],false,count>0 and useful)
 			txt("A bolsa pessoal tem prioridade sobre o baú da cidade.",640,497,18,MUTED,616,1)
@@ -550,7 +552,7 @@ func _input(e):
 		KEY_ESCAPE:back()
 		KEY_P:
 			if pause_page!="":back()
-			elif mode in ["dialog","check","trial","battle","table","map","rest"]:overlay("pause")
+			elif mode in ["dialog","check","trial","battle","table","map","rest","bridge","branch"]:overlay("pause")
 		KEY_ENTER,KEY_SPACE,KEY_KP_ENTER:
 			if grid_focus:confirm_tile(hovered_cell)
 			elif focus>=0 and focus<clickable_buttons.size():_on_button(clickable_buttons[focus].action)

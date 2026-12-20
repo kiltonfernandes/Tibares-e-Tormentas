@@ -119,10 +119,12 @@ jobs:
           cat > "$RUNNER_TEMP/release-notes.md" <<NOTES
           ## Tibares & Tormentas · $version
 
-          A edição 2.0.0 apresenta a campanha **O Troco que Fugiu**, com duas batalhas em Malpetrim, e mantém as sessões procedurais no modo One-shot.
+          Jogue em **Malpetrim** com uma companhia persistente, contratos, comércio, treino e masmorras. A campanha **O Troco que Fugiu** ganhou pedidos paralelos e uma galeria opcional. As One-shots têm um, dois ou quatro episódios.
+
+          [Guia para jogar](https://github.com/kiltonfernandes/Tibares-e-Tormentas/blob/$GITHUB_SHA/docs/GUIA_V3.md) · [150 itens da V3](https://github.com/kiltonfernandes/Tibares-e-Tormentas/blob/$GITHUB_SHA/docs/BACKLOG_V3.md) · [Changelog](https://github.com/kiltonfernandes/Tibares-e-Tormentas/blob/$GITHUB_SHA/README.md#changelog)
 
           - Abra o EXE portátil diretamente no Windows de 64 bits ou extraia o ZIP para obter também as artes, a trilha sonora, os controles e as licenças.
-          - A campanha salva o progresso por etapa. Use Start ou Esc para pausar e F11 ou View para alternar a tela cheia.
+          - A V3 importa o progresso da V2 e grava em arquivo separado. A campanha salva por etapa. Use Start ou Esc para pausar e F11 ou View para alternar a tela cheia.
           - O executável contém os dados do jogo e o runtime Godot 4.8. O arquivo ainda não tem assinatura digital.
 
           Os testes automatizados cobriram o projeto, os dados incorporados e a inicialização do EXE em modo headless no Windows x64. Faltam a validação no ROG Ally físico e os testes com jogadores.

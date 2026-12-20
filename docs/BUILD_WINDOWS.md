@@ -18,7 +18,7 @@ Instale o Godot 4.8 padrão e seus templates oficiais de exportação. No Linux,
 bash scripts/build_windows.sh
 ```
 
-O script importa recursos, executa o teste automatizado, exporta o executável x64 e executa novamente o teste usando os dados incorporados no EXE, fora do diretório do projeto. Em seguida gera o ZIP e os hashes SHA-256 em `dist/windows/`. O diretório é ignorado pelo Git. A execução do teste com o runtime Linux valida o pacote exportado, mas não substitui o teste da aplicação Windows.
+O script importa recursos, executa os testes em `tests/*.gd`, exporta o executável x64 e executa novamente `tests/smoke.gd` usando os dados incorporados no EXE, fora do diretório do projeto. Em seguida gera o ZIP e os hashes SHA-256 em `dist/windows/`. O diretório é ignorado pelo Git. A execução do teste com o runtime Linux valida o pacote exportado, mas não substitui o teste da aplicação Windows.
 
 ## Regra de release
 
@@ -28,4 +28,4 @@ O script importa recursos, executa o teste automatizado, exporta o executável x
 - O changelog do README deve ser atualizado sempre que a versão em `project.godot` mudar.
 
 
-O teste no Windows confirma a inicialização sem janela. As interações visuais, o áudio e o uso de um controle físico precisam de testes próprios. A edição do Windows mantém o progresso em `%APPDATA%\Godot\app_userdata\Tibares & Tormentas\malpetrim-v2.json`.
+O teste no Windows confirma a inicialização sem janela. As interações visuais, o áudio e o uso de um controle físico precisam de testes próprios. A edição do Windows mantém o progresso em `%APPDATA%\Godot\app_userdata\Tibares & Tormentas\malpetrim-v3.json`. A V3 lê a gravação da V2 quando a nova ainda não existe. O ZIP também inclui o guia de jogo. Consulte o [relatório de validação](VALIDACAO_V3.md).

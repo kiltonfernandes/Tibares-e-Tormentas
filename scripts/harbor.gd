@@ -1,6 +1,8 @@
 extends "res://scripts/screens.gd"
 
+var focus_action:=""
 # The harbor is a separate party. Store only JSON values and ids in the save.
+const PORT_ART=preload("res://assets/world/services.png")
 const SERVICES=["contracts","explore","town","items","academy","bestiary","inn","expeditions"]
 const PORTALS=[
 	["contracts","Mural de contratos","Escolha uma missão ou acompanhe um pedido em andamento.",0],
@@ -104,7 +106,9 @@ func hreplace(key:String,sub:String=""):
 	hint=""
 	go("hub")
 	fade=0
-	audio.theme("port" if key in ["explore","expeditions","home"] else "tavern")
+
+func harbor_music()->String:
+	return "port" if hmod in ["explore","expeditions","home"] else "tavern"
 
 func hback():
 	if hmod=="home":
@@ -132,6 +136,7 @@ func haction(a:String):
 	focus=0
 	over=""
 	clickable_buttons.clear()
+	var from_contract=hmod=="contracts" and a=="travel"
 	match hmod:
 		"home":
 			if a=="leave":hback()
@@ -142,6 +147,8 @@ func haction(a:String):
 		_:
 			if modules.has(hmod):modules[hmod].act(self,a)
 	if mode=="hub":_make_party()
+	if from_contract and hmod=="explore" and int(world.chart.focus)!=int(world.place):
+		focus_action="v:travel"
 	if mode!="sheet":city_save()
 
 func fight(token:String,heading:String,terrain:String,foes:Array,difficulty:int=1,boss:bool=false):
@@ -239,6 +246,15 @@ func draw_hub():
 		title(hinfo[0],877,191,27,GOLD,349)
 		line_gold(792,229,433)
 		prose(hinfo[2],791,263,434,19,CREAM,13,24)
+	var visible=mini(per,hchoices.size()-hindex*per)
+	if not canvas and visible<=6:
+		var y=148+visible*55
+		var frame=Rect2(47,y,678,578-y)
+		var tex=background(hinfo[4])
+		var crop=tex.get_size()
+		crop.y=minf(crop.y,crop.x*frame.size.y/frame.size.x)
+		draw_texture_rect_region(tex,frame,Rect2((tex.get_size()-crop)*.5,crop),Color(.87,.91,.94))
+		draw_rect(frame,COPPER,false,2)
 	var tip=""
 	for i in mini(per,hchoices.size()-hindex*per):
 		var b=hchoices[hindex*per+i]
@@ -261,7 +277,7 @@ func hud_city(heading:String,sub:String):
 	tag("%d tibares     ·     Reputação %d"%[coins,int(world.rep)],1240,78,22,GOLD,445,2)
 
 func draw_home():
-	backdrop("map",.22 if not world.night else .58)
+	backdrop("map",.48 if not world.night else .71)
 	hud_city("Malpetrim","Escolha o próximo passo da sua companhia.")
 	var i=0
 	var tip="Visite o mural para escolher o primeiro trabalho."
@@ -269,8 +285,16 @@ func draw_home():
 		if b[0] not in ["formation","journal"] and not modules.has(b[0]):continue
 		var x=32+(i%2)*367
 		var y=142+(i/2)*86
-		if hint==b[0]:tip=b[2]
-		button(Rect2(x,y,350,72),b[1],"v:"+b[0],b[3])
+		var card=Rect2(x,y,350,72)
+		var on=hot(card,"v:"+b[0])
+		if on:tip=b[2]
+		panel(card,Color("205859") if on else Color("0c252ff7"),GOLD if on else Color("7b735a"))
+		if i<9:
+			var cell=PORT_ART.get_size()/3.0
+			draw_texture_rect_region(PORT_ART,Rect2(x+6,y+5,62,62),Rect2(Vector2(i%3,i/3)*cell,cell).grow(-5))
+		else:icon(0,x+8,y+7,58)
+		tag(b[1],x+81,y+43,22,GOLD if on else CREAM,241)
+		if on:diamond(Vector2(x+330,y+36),6,GOLD)
 		i+=1
 	panel(Rect2(787,131,458,442),Color("0b202afa"),COPPER,true)
 	title("Sua companhia",811,177,30,GOLD)
@@ -282,5 +306,6 @@ func draw_home():
 		tag("%d/%d PV    %d/%d PM"%[u.hp,u.max_hp,u.mp,u.max_mp],899,y+46,16,MINT,308)
 		bar(900,y+55,302,8,u.hp,u.max_hp,MINT)
 	button(Rect2(32,598,352,51),"Retomar campanha" if return_campaign else "Menu principal","v:leave",3)
-	txt(str(world.log.back()),415,630,19,CREAM,799)
+	panel(Rect2(405,598,840,51),INK,RIM)
+	txt(str(world.log.back()),421,630,19,CREAM,809)
 	prompt(tip)

@@ -32,6 +32,11 @@ func run() -> void:
 	game.test_mode = true
 	root.add_child(game)
 	await process_frame
+	check(game.modules.has_all(game.SERVICES), "All eight city modules are present.")
+	check(game.routes.size()>=6 and game.PORT_ART.get_width()>0, "V3 routes and artwork included.")
+	game.enter_hub()
+	check(game.world.has_all(["chart","contracts","squad"]) and game.party.size()==4,"Harbor available.")
+	game.hback()
 	if check(game.char_db.has_all(["races", "classes", "equipment", "feats"]), "Roster loaded."):
 		test_roster()
 		test_generator()
