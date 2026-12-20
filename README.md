@@ -1,6 +1,12 @@
-# Tibares & Tormentas — Contos de Malpetrim
+<p align="center">
+  <img src="assets/branding/logo.png" width="500" alt="Tibares &amp; Tormentas: Contos de Malpetrim">
+</p>
 
-**V1 · 1.0.0-alpha.1 · 20/12/2026**
+![Arte horizontal de Tibares & Tormentas](assets/branding/hero-landscape.png)
+
+# Tibares & Tormentas: Contos de Malpetrim
+
+**V1 · 1.0.0-alpha.3 · 20/12/2026 · Godot 4 · Landscape 1280×720**
 
 RPG tático por turnos, com uma mesa de RPG, mestre procedural, personagens com raças e classes e combates em grade isométrica. Projeto de fã experimental, em português do Brasil.
 
@@ -8,8 +14,10 @@ RPG tático por turnos, com uma mesa de RPG, mestre procedural, personagens com 
 
 | Edição | Acesso | Estado |
 |---|---|---|
-| **Mega Drive / Genesis** | [Baixar ROM .bin](builds/Tibares-e-Tormentas-MegaDrive.bin?raw=true) | ROM nativa 68000, 64 KiB; testada por harness de CPU e E/S. |
-| **Godot 4** | [Baixar projeto completo](https://github.com/kiltonfernandes/Tibares-e-Tormentas/archive/refs/heads/main.zip) | Projeto executável pelo editor, verificado no Godot 4.8. |
+| **Godot 4 (edição ativa)** | [Baixar projeto completo ZIP](https://github.com/kiltonfernandes/Tibares-e-Tormentas/archive/refs/heads/main.zip) | Alpha 3, executável pelo editor Godot 4.8. |
+| **Mega Drive / Genesis (edição preservada)** | [Baixar ROM .bin](builds/Tibares-e-Tormentas-MegaDrive.bin?raw=true) | ROM nativa 68000, 64 KiB; preservada sem alterações. |
+
+A versão Godot está em desenvolvimento ativo. A edição Mega Drive permanece disponível como registro da primeira versão. Ainda não há exportação independente para Windows, Android ou navegador.
 
 ### Mega Drive
 
@@ -26,7 +34,7 @@ A ROM é uma implementação em C para o Motorola 68000, com inicialização do 
 
 ### Godot 4
 
-1. Instale o Godot 4.8 (versão usada nos testes).
+1. Instale o [Godot 4](https://godotengine.org/download/) (versão 4.8 usada nos testes).
 2. Descompacte o projeto e importe `project.godot`.
 3. Pressione F5.
 4. Selecione One-shot, monte os quatro aventureiros, escolha o teste narrativo e inicie o combate.
@@ -47,9 +55,24 @@ A ROM é uma implementação em C para o Motorola 68000, com inicialização do 
 - **Progressão**: recompensas em XP e tibares acumuladas durante a execução; sem evolução de níveis ou salvamento persistente nesta entrega.
 - **Campanha**: entrada futura reservada. Nenhuma campanha roteirizada está incluída nesta V1; veja [plano de expansão](docs/CAMPANHAS.md).
 
+## Identidade visual
+
+<p align="center">
+  <img src="assets/branding/capa.png" width="300" alt="Capa vertical do jogo">
+</p>
+
+| Peça | Arquivo | Uso |
+|---|---|---|
+| Capa vertical | [capa.png](assets/branding/capa.png?raw=true) | Apresentação e biblioteca de jogos (1024 × 1536). |
+| Arte horizontal | [hero-landscape.png](assets/branding/hero-landscape.png?raw=true) | Fundo do menu e destaque no README (1672 × 941). |
+| Logo transparente | [logo.png](assets/branding/logo.png?raw=true) | Título, materiais de divulgação e menu (1774 × 887, RGBA). |
+
+As três peças são ilustrações promocionais originais geradas para o projeto; as miniaturas e mapas do combate ainda usam a arte simplificada do protótipo. Veja o [guia visual](docs/IDENTIDADE_VISUAL.md).
+
 ## Estrutura
 
 ```
+assets/branding/        identidade visual (PNG)
 project.godot           projeto Godot
 scenes/                 cena principal
 scripts/main.gd          mesa, fichas, interface e combate
@@ -67,6 +90,7 @@ docs/                   projeto, referências e plano de expansão
 Godot:
 
 ```sh
+godot --headless --path . --editor --import --quit
 godot --headless --path . --script tests/smoke.gd
 ```
 
@@ -74,7 +98,7 @@ Mega Drive: [instruções de build e validação](megadrive/README.md). O teste 
 
 ### Resultado verificado em 20/12/2026
 
-- Godot 4.8: importação/carregamento e teste automatizado do ciclo de sessão passaram. 400 sementes amostradas produziram 324 combinações distintas.
+- Godot 4.8: importação das três imagens, inicialização em modo headless e teste automatizado do ciclo de sessão passaram na alpha.3. 400 sementes amostradas produziram 324 combinações distintas.
 - Mega Drive: compilação C para objeto M68k e montagem da ROM de 64 KiB concluídas. O harness verificou reset, título, controle, escolha, combate, movimento, ataques, gasto de PM, resolução e repetição.
 - Não foi possível realizar inspeção visual com janela Godot nesta máquina, exportar Windows/HTML5 ou testar o cartucho em emulador completo ou console físico.
 
@@ -83,6 +107,18 @@ Mega Drive: [instruções de build e validação](megadrive/README.md). O teste 
 O código original deste projeto é disponibilizado sob MIT. Regras numéricas, missões, miniaturas e arte desta demonstração foram escritas para o jogo. Tormenta, Malpetrim e Holy Avenger são referências de terceiros, não estão abrangidas pela licença MIT do código e não há afiliação ou autorização oficial implícita. Nenhuma página, personagem, diálogo ou arte oficial da HQ foi reproduzida. Para publicação comercial ou uso adicional dos elementos do cenário, consultar os titulares e as condições de licença. A [licença aberta da Jambô](https://jamboeditora.com.br/licenca-aberta/) tem escopo e condições próprios; o conteúdo integral de D&D 3.5 também não é integralmente aberto.
 
 ## Changelog
+
+### 1.0.0-alpha.3 (20/12/2026)
+- Criação da capa vertical, arte horizontal e logo PNG com canal alfa.
+- Nova tela inicial Godot com arte de fundo, logo e ações na lateral esquerda, preservando controles e modo One-shot.
+- README atualizado com identidade visual, downloads, versão ativa e histórico.
+- Guia de identidade visual para manter consistência nas próximas artes.
+- Importação das três texturas e teste de regressão do ciclo de sessão aprovados no Godot 4.8; apresentação visual em janela continua pendente.
+- ROM e código Mega Drive preservados.
+
+### 1.0.0-alpha.2 (20/12/2026)
+- Janela inicial horizontal de 1280 × 720, com canvas lógico de 960 × 540 e proporção 16:9 preservada.
+- Ação selecionada destacada e previsão de chance de acerto básico no combate.
 
 ### 1.0.0-alpha.1 (20/12/2026)
 - Entrega do primeiro projeto funcional Godot: reparados erros de compilação do protótipo.
@@ -100,7 +136,7 @@ O código original deste projeto é disponibilizado sob MIT. Regras numéricas, 
 
 ## Próximas entregas
 
-1. Validação em emuladores e hardware Mega Drive, correções de compatibilidade, controle e áudio.
+1. Polimento da interface Godot em tela horizontal e testes em dispositivos Windows/Android; exportações independentes.
 2. Mais efeitos de combate: zonas de ameaça, ataques de oportunidade, cobertura e condições.
 3. Grimório ampliável, equipamento, talentos, ficha com progressão, salvamento e carregamento.
 4. Mais encontros urbanos com resolução sem combate e múltiplos atos.

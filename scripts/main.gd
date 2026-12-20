@@ -1,6 +1,6 @@
 extends Control
 
-# First playable one-shot prototype. All imagery is drawn procedurally with CanvasItem.
+# One-shot prototype. The title uses key art; tactical imagery is drawn with CanvasItem.
 const WIDTH := 960
 const HEIGHT := 540
 const TILE_W := 62.0
@@ -13,6 +13,8 @@ const GOLD := Color("e8bd70")
 const CREAM := Color("f5dfbb")
 const HERO_COLORS := [Color("59c6ca"), Color("e2b55b"), Color("b987f6"), Color("8ad18f")]
 const StoryGenerator = preload("res://scripts/story_generator.gd")
+const TITLE_HERO = preload("res://assets/branding/hero-landscape.png")
+const TITLE_LOGO = preload("res://assets/branding/logo.png")
 const CLASSES := ["Guerreiro", "Ladino", "Mago", "Clérigo"]
 const SKILLS := ["Golpe Poderoso", "Ataque Furtivo", "Raio Arcano", "Cura"]
 var rng := RandomNumberGenerator.new()
@@ -119,15 +121,14 @@ func _button(rect: Rect2, label: String, action: String, active: bool = true) ->
 		clickable_buttons.append({"rect": rect, "action": action})
 
 func _draw_menu() -> void:
-	_city_backdrop()
-	_label("TIBARES & TORMENTAS", Vector2(480, 118), 44, GOLD, HORIZONTAL_ALIGNMENT_CENTER)
-	_label("CONTOS DE MALPETRIM", Vector2(480, 155), 22, CREAM, HORIZONTAL_ALIGNMENT_CENTER)
-	_panel(Rect2(230, 193, 500, 270), Color("1c2434"))
-	_label("Um grupo. Um mestre. Uma história inesperada.", Vector2(480, 228), 17, CREAM, HORIZONTAL_ALIGNMENT_CENTER)
-	_button(Rect2(300, 255, 360, 46), "JOGAR ONE-SHOT", "start")
-	_button(Rect2(300, 315, 360, 45), "CAMPANHA · expansão futura", "campaign", false)
-	_button(Rect2(300, 375, 360, 45), "SAIR", "quit")
-	_label("V1.0 alpha.2 · teclado / controle / mouse", Vector2(480, 511), 14, CREAM, HORIZONTAL_ALIGNMENT_CENTER)
+	draw_texture_rect(TITLE_HERO, Rect2(0, 0, WIDTH, HEIGHT), false)
+	draw_rect(Rect2(0, 0, 408, HEIGHT), Color(0.025, 0.075, 0.09, 0.84))
+	draw_texture_rect(TITLE_LOGO, Rect2(20, 27, 368, 184), false)
+	_button(Rect2(42, 240, 324, 50), "JOGAR ONE-SHOT", "start")
+	_button(Rect2(42, 307, 324, 45), "CAMPANHA · expansão futura", "campaign", false)
+	_button(Rect2(42, 369, 324, 45), "SAIR", "quit")
+	_label("V1.0 alpha.3", Vector2(204, 470), 14, CREAM, HORIZONTAL_ALIGNMENT_CENTER)
+	_label("Teclado · controle · mouse", Vector2(204, 497), 14, CREAM, HORIZONTAL_ALIGNMENT_CENTER)
 
 func _city_backdrop() -> void:
 	draw_rect(Rect2(0,0,960,540), Color("20233c"))
