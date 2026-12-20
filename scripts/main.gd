@@ -108,6 +108,8 @@ func _panel(rect: Rect2, color: Color = PANEL) -> void:
 
 func _button(rect: Rect2, label: String, action: String, active: bool = true) -> void:
 	var color := Color("415b66") if active else Color("343a4d")
+	if active and action == selection:
+		color = Color("82673e")
 	draw_rect(rect, color)
 	draw_rect(rect, GOLD if active else Color("6a6e83"), false, 2)
 	if active and clickable_buttons.size() == focus and not grid_focus:
@@ -125,7 +127,7 @@ func _draw_menu() -> void:
 	_button(Rect2(300, 255, 360, 46), "JOGAR ONE-SHOT", "start")
 	_button(Rect2(300, 315, 360, 45), "CAMPANHA · expansão futura", "campaign", false)
 	_button(Rect2(300, 375, 360, 45), "SAIR", "quit")
-	_label("V1.0 · 16-bit · teclado / controle / mouse", Vector2(480, 511), 14, CREAM, HORIZONTAL_ALIGNMENT_CENTER)
+	_label("V1.0 alpha.2 · teclado / controle / mouse", Vector2(480, 511), 14, CREAM, HORIZONTAL_ALIGNMENT_CENTER)
 
 func _city_backdrop() -> void:
 	draw_rect(Rect2(0,0,960,540), Color("20233c"))
@@ -457,6 +459,10 @@ func _draw_battle() -> void:
 			if not target.is_empty():
 				_label(target.name+" · PV %d/%d" %[target.hp,target.max_hp],Vector2(720,458),13,GOLD)
 				_label("CA %d · distância %d" %[target.ac,_distance(act.position,target.position)],Vector2(720,477),13)
+				if target.is_enemy:
+					var bonus = int(act.attack) + _height(act.position) - _height(target.position) + (2 if _flank(act,target) else 0)
+					var chance = clampi(21 + bonus - int(target.ac), 1, 19) * 5
+					_label("Acerto básico: %d%%" % chance,Vector2(720,497),13,GOLD)
 	else:
 		_label("Inimigo agindo...",Vector2(720,300),14)
 	_label("REGISTRO",Vector2(22,489),13,GOLD)
