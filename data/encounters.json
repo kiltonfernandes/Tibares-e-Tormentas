@@ -1,0 +1,25 @@
+{
+  "clients": ["Benta, a dona da estalagem", "Nilo, o carteiro", "Mira, a aprendiz de boticária", "Sr. Olavo, o cobrador de taxas", "Íria, a costureira", "Zeca, o fiscal do cais"],
+  "locations": [
+    {"name":"Cais das lanternas","terrain":"dock","detail":"Entre cordas molhadas e caixas de peixe, uma luz se move no escuro."},
+    {"name":"Mercado do sino","terrain":"market","detail":"As bancas fecharam, mas alguém arrasta um caixote pela praça."},
+    {"name":"Beco dos oleiros","terrain":"alley","detail":"Vasos quebrados deixam marcas pelo caminho."},
+    {"name":"Pátio da estalagem","terrain":"courtyard","detail":"O cheiro de pão fresco se mistura à fumaça das tochas."},
+    {"name":"Armazém antigo","terrain":"warehouse","detail":"Vigas e empilhamentos criam corredores estreitos."},
+    {"name":"Escadaria do poço","terrain":"stairs","detail":"Degraus de pedra levam a uma cisterna seca."}
+  ],
+  "quests":[
+    {"name":"A encomenda trocada","hook":"Uma caixa de remédios foi trocada por pedras. A entrega é urgente.","twist":"A embalagem tem o selo de uma oficina que fechou ontem.","goal":"recuperar os remédios","ending":"Os remédios chegam a tempo. O fornecedor ganha uma visita da guarda.","foes":["Contrabandista","Vigia","Capanga","Atirador","Chefe"]},
+    {"name":"O sino desaparecido","hook":"O sino do mercado sumiu na véspera da feira.","twist":"O ladrão deixou um bilhete cobrando uma recompensa por devolvê-lo.","goal":"recuperar o sino","ending":"O sino volta a tocar e as barracas reabrem.","foes":["Saqueador","Batedor","Arruaceiro","Fundeiro","Chefe"]},
+    {"name":"O mapa das dívidas","hook":"Um livro de dívidas desapareceu e já há cobranças falsas.","twist":"As pistas levam a um esconderijo onde alguém falsifica assinaturas.","goal":"impedir as cobranças falsas","ending":"O livro é devolvido e as dívidas falsas são canceladas.","foes":["Vigia","Falsário","Cobrador","Capanga","Líder"]},
+    {"name":"O barril que andava","hook":"Um barril sai rolando sozinho todas as noites e volta vazio.","twist":"Uma criatura acorrentada pede socorro. O grupo encontra seus captores.","goal":"libertar a criatura","ending":"A criatura volta ao seu cuidador e o barril finalmente fica parado.","foes":["Caçador","Vigia","Mercenário","Atirador","Mestre de jaulas"]},
+    {"name":"O banquete impossível","hook":"As provisões do banquete desapareceram sem deixar rastro.","twist":"Os responsáveis escondem alimentos roubados antes de revendê-los.","goal":"resgatar as provisões","ending":"O banquete acontece. A sobremesa é por conta da casa.","foes":["Ratoeiro","Ladrão","Saqueador","Vigia","Feitor"]},
+    {"name":"Cartas na chuva","hook":"Um mensageiro perdeu uma bolsa com correspondências confidenciais.","twist":"Um grupo de oportunistas tenta negociar as cartas no mercado clandestino.","goal":"recuperar a bolsa","ending":"As cartas são entregues e ninguém precisa explicar o atraso.","foes":["Interceptador","Batedor","Bandido","Atirador","Capitão"]}
+  ],
+  "complications":[
+    {"text":"A chuva apagou várias pegadas.", "dc":11},
+    {"text":"A guarda está ocupada com uma briga na praça.", "dc":10},
+    {"text":"Uma testemunha confundiu os horários.", "dc":12},
+    {"text":"O informante pede que ninguém saiba seu nome.", "dc":11}
+  ]
+}

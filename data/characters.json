@@ -1,0 +1,14 @@
+{
+  "races": [
+    {"name":"Humano","hp":0,"ac":0,"attack":1,"speed":0,"initiative":0,"stats":[0,0,0,0,0,0]},
+    {"name":"Anão","hp":5,"ac":1,"attack":0,"speed":-1,"initiative":0,"stats":[0,0,2,0,0,-2]},
+    {"name":"Elfo","hp":-2,"ac":0,"attack":0,"speed":0,"initiative":2,"stats":[0,2,-2,0,0,0]},
+    {"name":"Goblin","hp":-1,"ac":0,"attack":0,"speed":1,"initiative":1,"stats":[-2,2,0,0,0,-2]}
+  ],
+  "classes": [
+    {"name":"Guerreiro","hp":29,"ac":16,"attack":6,"damage":8,"speed":4,"range":1,"initiative":1,"mp":5,"stats":[16,12,15,10,10,9],"skills":[{"name":"Golpe pesado","kind":"heavy","range":1,"cost":2,"description":"Dano extra, ataque +2."},{"name":"Estocada","kind":"thrust","range":2,"cost":1,"description":"Ataca a duas células."}]},
+    {"name":"Ladino","hp":22,"ac":14,"attack":5,"damage":7,"speed":5,"range":1,"initiative":3,"mp":6,"stats":[12,17,12,13,10,11],"skills":[{"name":"Golpe furtivo","kind":"sneak","range":1,"cost":2,"description":"Dano elevado ao cercar inimigo."},{"name":"Arremessar adaga","kind":"thrust","range":4,"cost":1,"description":"Ataque de médio alcance."}]},
+    {"name":"Mago","hp":17,"ac":11,"attack":4,"damage":6,"speed":4,"range":4,"initiative":2,"mp":9,"stats":[8,13,11,17,12,10],"skills":[{"name":"Dardo arcano","kind":"magic","range":5,"cost":2,"description":"Dano certo, sem rolagem de ataque."},{"name":"Explosão ígnea","kind":"area","range":4,"cost":3,"description":"Dano nos inimigos até uma célula do alvo."}]},
+    {"name":"Clérigo","hp":25,"ac":15,"attack":4,"damage":6,"speed":4,"range":1,"initiative":1,"mp":9,"stats":[12,10,14,10,17,13],"skills":[{"name":"Curar ferimentos","kind":"heal","range":3,"cost":2,"description":"Recupera 1d8+4 PV de um aliado."},{"name":"Luz sagrada","kind":"magic","range":4,"cost":3,"description":"Dano espiritual garantido."}]}
+  ]
+}

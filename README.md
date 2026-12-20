@@ -1,47 +1,108 @@
-# Tibares & Tormentas
+# Tibares & Tormentas — Contos de Malpetrim
 
-**V0.1.0 · One-shot procedural · Godot 4 · protótipo de combate**
+**V1 · 1.0.0-alpha.1 · 20/12/2026**
 
-RPG tático experimental e de código aberto ambientado provisoriamente em Malpetrim. A V1 começa com aventuras procedurais curtas, mesa de RPG e combates em grade isométrica. O primeiro commit inclui os arquivos fundamentais do projeto.
+RPG tático por turnos, com uma mesa de RPG, mestre procedural, personagens com raças e classes e combates em grade isométrica. Projeto de fã experimental, em português do Brasil.
 
-## Executar
+## Jogar
 
-1. Instale Godot 4.2 ou posterior.
-2. Importe este repositório como projeto Godot.
-3. Execute `scenes/Main.tscn` ou pressione F5.
-4. Escolha **Começar One-shot**, leia o gancho do mestre e entre no combate.
-5. Durante a batalha, escolha mover, atacar, habilidade especial ou encerrar turno; clique nas células destacadas.
+| Edição | Acesso | Estado |
+|---|---|---|
+| **Mega Drive / Genesis** | [Baixar ROM .bin](builds/Tibares-e-Tormentas-MegaDrive.bin?raw=true) | ROM nativa 68000, 64 KiB; testada por harness de CPU e E/S. |
+| **Godot 4** | [Baixar projeto completo](https://github.com/kiltonfernandes/Tibares-e-Tormentas/archive/refs/heads/main.zip) | Projeto executável pelo editor, verificado no Godot 4.8. |
 
-## Funcionalidades iniciais
+### Mega Drive
 
-- Mesa com mestre e quatro heróis de demonstração.
-- Gerador narrativo com ganchos, locais, complicações e desfechos combinados.
-- Grid isométrico 8×8 com terrenos de alturas diferentes.
-- Iniciativa d20, alcance, ataque contra CA, dano e vida.
-- Guerreiro, Ladino, Mago e Clérigo demonstrativos, cada um com uma habilidade.
-- Inimigos com IA básica, encerramento de partida, XP e tibares.
+Abra o arquivo `Tibares-e-Tormentas-MegaDrive.bin` em um emulador que aceite ROMs de Genesis/Mega Drive.
 
-## Limites desta entrega
+- Start: iniciar, encerrar o turno e iniciar outra sessão.
+- A: investigar na narrativa; mover durante o combate.
+- B: negociar na narrativa; atacar durante o combate.
+- C: poder especial, custa 2 PM.
+- Direcional: selecionar célula.
+- Os quatro membros do grupo são fixos nesta edição compacta. O terreno é uma grade isométrica 6×6, com bloqueios, iniciativa, PV, PM e alcance.
 
-O sistema é um **protótipo inicial**, ainda sem criação de personagem, seis raças e seis classes completas, grimório de 24 magias, pathfinding e missões em vários atos. A estética pretende lembrar jogos de 16 bits, mas **Godot 4 não exporta diretamente uma ROM de Mega Drive**. Para isso seria necessário um port separado, por exemplo utilizando SGDK.
+A ROM é uma implementação em C para o Motorola 68000, com inicialização do VDP, paletas, tiles originais e controle de três botões. A compatibilidade com console físico e emuladores completos permanece pendente de teste. O build não inclui firmware ou materiais de jogos comerciais.
 
-Não foram reproduzidas páginas ou falas de *Holy Avenger*, e a leitura integral da HQ ainda não ocorreu. A localização Malpetrim é usada provisoriamente, sujeita à análise dos direitos de Tormenta. O código original está sob MIT; elementos protegidos da franquia não são abrangidos por essa licença.
+### Godot 4
+
+1. Instale o Godot 4.8 (versão usada nos testes).
+2. Descompacte o projeto e importe `project.godot`.
+3. Pressione F5.
+4. Selecione One-shot, monte os quatro aventureiros, escolha o teste narrativo e inicie o combate.
+5. Escolha Mover, Atacar ou uma habilidade, depois clique na célula. Encerre o turno pelo botão.
+6. Com teclado/controle: setas ou D-pad selecionam botões/células, Enter ou A confirma, Esc ou B retorna ao menu de ações.
+7. Na tela final, inicie outra sessão ou repita a mesma semente.
+
+## Escopo da V1
+
+- **A mesa**: quatro aventureiros com seis atributos, classe, raça, PV, CA, PM e movimento. Atributos pertencem exclusivamente aos personagens.
+- **Mestre procedural**: seis famílias de missões, seis contratantes, seis locais e quatro complicações independentes. São 864 combinações-base possíveis, antes de rolagem, recompensa, terreno e iniciativa. Cada missão conserva objetivo e desfecho coerentes. A semente é exibida na versão Godot.
+- **Localidade única**: Malpetrim, com bairros e pontos ficcionais originais para o protótipo. A narrativa combina vida de estalagem, incidentes urbanos, fantasia heroica e humor.
+- **Decisão**: investigar ou negociar, com teste d20 e modificador de atributo. Sucesso reduz o número de adversários.
+- **Raças (Godot)**: humano, anão, elfo e goblin.
+- **Classes (Godot e Mega Drive)**: guerreiro, ladino, mago e clérigo.
+- **Poderes (Godot)**: golpe pesado, estocada, golpe furtivo, arremessar adaga, dardo arcano, explosão ígnea, curar ferimentos e luz sagrada. Valores próprios para o protótipo.
+- **Batalha (Godot)**: grid isométrico 8×8, alturas, obstáculos, pathfinding em largura, alcance Manhattan, linha de visão, iniciativa d20, CA, críticos, flanqueamento, área de efeito, cura, IA dos inimigos, vitória e derrota.
+- **Progressão**: recompensas em XP e tibares acumuladas durante a execução; sem evolução de níveis ou salvamento persistente nesta entrega.
+- **Campanha**: entrada futura reservada. Nenhuma campanha roteirizada está incluída nesta V1; veja [plano de expansão](docs/CAMPANHAS.md).
+
+## Estrutura
+
+```
+project.godot           projeto Godot
+scenes/                 cena principal
+scripts/main.gd          mesa, fichas, interface e combate
+scripts/story_generator.gd  gerador isolado por semente
+data/encounters.json     missões, complicações, locais
+data/characters.json     raças, classes e habilidades
+tests/smoke.gd           teste do ciclo de jogo
+megadrive/              código C do cartucho, fonte gráfica, linker e teste
+builds/                 ROM nativa e tabela de símbolos
+docs/                   projeto, referências e plano de expansão
+```
+
+## Testes e compilação
+
+Godot:
+
+```sh
+godot --headless --path . --script tests/smoke.gd
+```
+
+Mega Drive: [instruções de build e validação](megadrive/README.md). O teste de CPU usa Unicorn com modelo Motorola 68000 e um harness simplificado de VDP e controle; não substitui testes em hardware.
+
+### Resultado verificado em 20/12/2026
+
+- Godot 4.8: importação/carregamento e teste automatizado do ciclo de sessão passaram. 400 sementes amostradas produziram 324 combinações distintas.
+- Mega Drive: compilação C para objeto M68k e montagem da ROM de 64 KiB concluídas. O harness verificou reset, título, controle, escolha, combate, movimento, ataques, gasto de PM, resolução e repetição.
+- Não foi possível realizar inspeção visual com janela Godot nesta máquina, exportar Windows/HTML5 ou testar o cartucho em emulador completo ou console físico.
+
+## Direitos
+
+O código original deste projeto é disponibilizado sob MIT. Regras numéricas, missões, miniaturas e arte desta demonstração foram escritas para o jogo. Tormenta, Malpetrim e Holy Avenger são referências de terceiros, não estão abrangidas pela licença MIT do código e não há afiliação ou autorização oficial implícita. Nenhuma página, personagem, diálogo ou arte oficial da HQ foi reproduzida. Para publicação comercial ou uso adicional dos elementos do cenário, consultar os titulares e as condições de licença. A [licença aberta da Jambô](https://jamboeditora.com.br/licenca-aberta/) tem escopo e condições próprios; o conteúdo integral de D&D 3.5 também não é integralmente aberto.
 
 ## Changelog
 
-### v0.1.0 · 20/12/2026
-- Início do projeto Godot 4 com título, mesa, combate e encerramento.
-- Sistema procedimental de histórias curtas e encontros.
-- Combate isométrico demonstrativo com iniciativa, movimentos, ataques e habilidades.
-- Documentação das limitações técnicas e de licença.
+### 1.0.0-alpha.1 (20/12/2026)
+- Entrega do primeiro projeto funcional Godot: reparados erros de compilação do protótipo.
+- Menu One-shot, montagem de quatro personagens, quatro raças, quatro classes, seis atributos e oito poderes configurados em JSON.
+- Gerador por semente e fichas separadas da narrativa, famílias de missões coerentes, locais variados, escolha e teste com consequência.
+- Campo isométrico com variedade de terreno, pathfinding, alcance, linha de visão, CA, iniciativa, recursos, flanqueamento e IA.
+- Interface original com miniaturas pixeladas, fundo de cidade, HUD e suporte a D-pad, teclado e mouse.
+- Edição nativa do Mega Drive em C, VDP e controle, sem engine moderna no cartucho. ROM de 64 KiB incluída.
+- Testes automatizados das duas edições e documentação de build.
+- Campanha reservada para expansões; salvamento, níveis, inventário, áudio e arte animada mais rica seguem no backlog.
 
-## Próximos incrementos
+### 0.1.0 (20/12/2026)
+- Primeiro README, projeto conceitual de mesa, gerador One-shot e combate.
+- Registro da escolha de Godot, Malpetrim e estética de 16 bits.
 
-1. Testes de importação Godot e correção de problemas.
-2. Pathfinding, alcance, elevação, flanqueamento e ataques de oportunidade.
-3. Fichas de raças/classes, magias configuráveis, talentos e equipamento.
-4. Gerador narrativo de múltiplos atos com escolhas e consequências.
-5. Assets 16-bit autorais, áudio e builds para Windows e navegador.
-6. Modo campanha expansível em lançamentos posteriores.
+## Próximas entregas
 
-Referência de permissões: https://jamboeditora.com.br/licenca-aberta/
+1. Validação em emuladores e hardware Mega Drive, correções de compatibilidade, controle e áudio.
+2. Mais efeitos de combate: zonas de ameaça, ataques de oportunidade, cobertura e condições.
+3. Grimório ampliável, equipamento, talentos, ficha com progressão, salvamento e carregamento.
+4. Mais encontros urbanos com resolução sem combate e múltiplos atos.
+5. Visual original mais elaborado, animações, sons e música originais.
+6. Expansões roteirizadas no modo campanha.
