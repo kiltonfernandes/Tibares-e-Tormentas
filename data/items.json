@@ -1,0 +1,600 @@
+{
+  "ore": {
+    "name": "Ferro da falésia",
+    "category": "material",
+    "rarity": 0,
+    "price": 5,
+    "desc": "Veios escuros no paredão junto ao mar. Serve para armas e cotas."
+  },
+  "herb": {
+    "name": "Erva-de-sino",
+    "category": "material",
+    "rarity": 0,
+    "price": 4,
+    "desc": "As folhas fazem barulho quando a maré sobe. Base dos preparados."
+  },
+  "wood": {
+    "name": "Cedro de naufrágio",
+    "category": "material",
+    "rarity": 0,
+    "price": 4,
+    "desc": "Madeira leve que o sal não consegue estragar. Boa para arcos."
+  },
+  "fish": {
+    "name": "Peixe-lanterna",
+    "category": "material",
+    "rarity": 0,
+    "price": 5,
+    "desc": "A gordura da barriga solta uma luz azul. Os alquimistas adoram."
+  },
+  "hide": {
+    "name": "Couro de fera",
+    "category": "material",
+    "rarity": 0,
+    "price": 6,
+    "desc": "Pele curtida de criatura abatida. Usa-se nas oficinas de costura."
+  },
+  "scale": {
+    "name": "Escama de cobre",
+    "category": "material",
+    "rarity": 1,
+    "price": 9,
+    "desc": "Guarda o calor do monstro. Entra na forja e nas poções."
+  },
+  "crystal": {
+    "name": "Quartzo da maré",
+    "category": "material",
+    "rarity": 2,
+    "price": 14,
+    "desc": "Cristal da mina costeira. Concentra a magia das runas."
+  },
+  "pearl": {
+    "name": "Pérola da lua",
+    "category": "material",
+    "rarity": 3,
+    "price": 20,
+    "desc": "Às vezes vem presa ao anzol. Essencial para os melhores encantos."
+  },
+  "potion": {
+    "name": "Tônico de caju",
+    "category": "consumable",
+    "rarity": 0,
+    "price": 14,
+    "desc": "Recupera 10 PV de quem beber em combate.",
+    "recipe": {
+      "station": "alchemy",
+      "level": 1,
+      "needs": {
+        "herb": 2
+      }
+    }
+  },
+  "ether": {
+    "name": "Gotas da ressaca",
+    "category": "consumable",
+    "rarity": 1,
+    "price": 22,
+    "desc": "Recupera 5 PM de quem beber em combate.",
+    "recipe": {
+      "station": "alchemy",
+      "level": 1,
+      "needs": {
+        "fish": 2,
+        "herb": 1
+      }
+    }
+  },
+  "antidote": {
+    "name": "Chá de sal",
+    "category": "consumable",
+    "rarity": 0,
+    "price": 12,
+    "desc": "Dissipa veneno, lentidão, imobilização, marca e queimadura em combate.",
+    "recipe": {
+      "station": "alchemy",
+      "level": 1,
+      "needs": {
+        "herb": 1,
+        "fish": 1
+      }
+    }
+  },
+  "saber": {
+    "name": "Sabre de convés",
+    "category": "weapon",
+    "rarity": 0,
+    "price": 22,
+    "desc": "Punho revestido de corda nova para a lâmina não escapar.",
+    "stats": {
+      "damage": 1
+    },
+    "recipe": {
+      "station": "smith",
+      "level": 1,
+      "needs": {
+        "ore": 2,
+        "wood": 1
+      }
+    }
+  },
+  "bow": {
+    "name": "Arco de restinga",
+    "category": "weapon",
+    "rarity": 1,
+    "price": 24,
+    "desc": "As duas pontas se curvam como as asas de uma gaivota.",
+    "stats": {
+      "range": 1
+    },
+    "recipe": {
+      "station": "smith",
+      "level": 1,
+      "needs": {
+        "wood": 3,
+        "hide": 1
+      }
+    }
+  },
+  "staff": {
+    "name": "Cajado de mangue",
+    "category": "weapon",
+    "rarity": 1,
+    "price": 26,
+    "desc": "Ainda brotam folhas miúdas onde o dono apoia a mão.",
+    "stats": {
+      "max_mp": 2
+    },
+    "recipe": {
+      "station": "smith",
+      "level": 1,
+      "needs": {
+        "wood": 2,
+        "herb": 3
+      }
+    }
+  },
+  "spear": {
+    "name": "Arpão serrilhado",
+    "category": "weapon",
+    "rarity": 2,
+    "price": 55,
+    "desc": "Uma lança curta com ponta de cobre, própria para atacar da segunda fila.",
+    "stats": {
+      "range": 1,
+      "damage": 1
+    },
+    "recipe": {
+      "station": "smith",
+      "level": 2,
+      "needs": {
+        "wood": 2,
+        "ore": 3,
+        "scale": 2
+      }
+    }
+  },
+  "hammer": {
+    "name": "Quebra-âncora",
+    "category": "weapon",
+    "rarity": 3,
+    "price": 90,
+    "desc": "Um sino rachado virou a cabeça deste martelo de duas mãos.",
+    "stats": {
+      "damage": 4,
+      "initiative": -2
+    },
+    "recipe": {
+      "station": "smith",
+      "level": 3,
+      "needs": {
+        "ore": 6,
+        "scale": 3,
+        "hide": 2
+      }
+    }
+  },
+  "wand": {
+    "name": "Vara de relâmpagos",
+    "category": "weapon",
+    "rarity": 4,
+    "price": 158,
+    "desc": "Os anéis de quartzo vibram antes da primeira trovoada.",
+    "stats": {
+      "max_mp": 4,
+      "attack": 2
+    },
+    "recipe": {
+      "station": "smith",
+      "level": 4,
+      "needs": {
+        "staff": 1,
+        "crystal": 4,
+        "scale": 3
+      }
+    }
+  },
+  "tide": {
+    "name": "Corta-marés",
+    "category": "weapon",
+    "rarity": 5,
+    "price": 280,
+    "desc": "A lâmina desenha uma linha de espuma no ar.",
+    "stats": {
+      "damage": 4,
+      "attack": 2,
+      "range": 1
+    },
+    "recipe": {
+      "station": "smith",
+      "level": 5,
+      "needs": {
+        "saber": 1,
+        "pearl": 4,
+        "ore": 8,
+        "crystal": 3
+      }
+    }
+  },
+  "vest": {
+    "name": "Gibão de couro",
+    "category": "armor",
+    "rarity": 0,
+    "price": 19,
+    "desc": "Um forro de fibra macia protege as costelas.",
+    "stats": {
+      "max_hp": 3
+    },
+    "recipe": {
+      "station": "tailor",
+      "level": 1,
+      "needs": {
+        "hide": 2
+      }
+    }
+  },
+  "mail": {
+    "name": "Cota de vigia",
+    "category": "armor",
+    "rarity": 1,
+    "price": 28,
+    "desc": "Muitos elos pequenos deixam o cotovelo livre.",
+    "stats": {
+      "ac": 1
+    },
+    "recipe": {
+      "station": "tailor",
+      "level": 1,
+      "needs": {
+        "ore": 3,
+        "hide": 1
+      }
+    }
+  },
+  "sash": {
+    "name": "Faixa dos ventos",
+    "category": "armor",
+    "rarity": 2,
+    "price": 54,
+    "desc": "Seda amarrada em oito nós por uma velha mestra do cais.",
+    "stats": {
+      "speed": 1,
+      "initiative": 1
+    },
+    "recipe": {
+      "station": "tailor",
+      "level": 2,
+      "needs": {
+        "hide": 3,
+        "herb": 3,
+        "scale": 1
+      }
+    }
+  },
+  "coat": {
+    "name": "Capa de neblina",
+    "category": "armor",
+    "rarity": 3,
+    "price": 88,
+    "desc": "Uma borda de cristal protege quem estuda magia.",
+    "stats": {
+      "ac": 1,
+      "max_mp": 3
+    },
+    "recipe": {
+      "station": "tailor",
+      "level": 3,
+      "needs": {
+        "vest": 1,
+        "crystal": 2,
+        "fish": 3
+      }
+    }
+  },
+  "plate": {
+    "name": "Couraça do farol",
+    "category": "armor",
+    "rarity": 4,
+    "price": 145,
+    "desc": "Pesada como uma porta. Muito útil contra uma chuva de flechas.",
+    "stats": {
+      "ac": 3,
+      "max_hp": 6,
+      "initiative": -2
+    },
+    "recipe": {
+      "station": "tailor",
+      "level": 4,
+      "needs": {
+        "mail": 1,
+        "scale": 6,
+        "ore": 5
+      }
+    }
+  },
+  "shell": {
+    "name": "Manto das sete ondas",
+    "category": "armor",
+    "rarity": 5,
+    "price": 268,
+    "desc": "As escamas se erguem quando uma arma se aproxima.",
+    "stats": {
+      "ac": 3,
+      "max_hp": 8,
+      "max_mp": 2
+    },
+    "recipe": {
+      "station": "tailor",
+      "level": 5,
+      "needs": {
+        "coat": 1,
+        "scale": 6,
+        "pearl": 3
+      }
+    }
+  },
+  "ring": {
+    "name": "Anel de prumo",
+    "category": "accessory",
+    "rarity": 1,
+    "price": 28,
+    "desc": "Quem olha pelo aro consegue manter a mira mesmo num barco.",
+    "stats": {
+      "attack": 1
+    },
+    "recipe": {
+      "station": "academy",
+      "level": 1,
+      "needs": {
+        "ore": 2,
+        "crystal": 1
+      }
+    }
+  },
+  "charm": {
+    "name": "Búzio mensageiro",
+    "category": "accessory",
+    "rarity": 1,
+    "price": 32,
+    "desc": "Sopre para ouvir o próximo passo do adversário.",
+    "stats": {
+      "initiative": 3
+    },
+    "recipe": {
+      "station": "academy",
+      "level": 1,
+      "needs": {
+        "fish": 2,
+        "herb": 1,
+        "scale": 1
+      }
+    }
+  },
+  "belt": {
+    "name": "Fivela dos baixios",
+    "category": "accessory",
+    "rarity": 2,
+    "price": 59,
+    "desc": "Sustenta a coragem até nos trechos mais fundos.",
+    "stats": {
+      "max_hp": 6
+    },
+    "recipe": {
+      "station": "academy",
+      "level": 2,
+      "needs": {
+        "hide": 2,
+        "crystal": 2
+      }
+    }
+  },
+  "pin": {
+    "name": "Broche da alvorada",
+    "category": "accessory",
+    "rarity": 3,
+    "price": 94,
+    "desc": "O quartzo acende junto com a primeira luz do dia.",
+    "stats": {
+      "max_mp": 3,
+      "attack": 1
+    },
+    "recipe": {
+      "station": "academy",
+      "level": 3,
+      "needs": {
+        "ring": 1,
+        "crystal": 2,
+        "pearl": 1
+      }
+    }
+  },
+  "boots": {
+    "name": "Passo de espuma",
+    "category": "accessory",
+    "rarity": 4,
+    "price": 150,
+    "desc": "Dizem que o mensageiro do porto atravessou a baía sem molhar a meia.",
+    "stats": {
+      "speed": 1,
+      "ac": 1,
+      "initiative": 2
+    },
+    "recipe": {
+      "station": "academy",
+      "level": 4,
+      "needs": {
+        "hide": 5,
+        "pearl": 2,
+        "crystal": 3
+      }
+    }
+  },
+  "crown": {
+    "name": "Diadema da enseada",
+    "category": "accessory",
+    "rarity": 5,
+    "price": 249,
+    "desc": "As três pedras brilham com as cores do céu, do mar e do mangue.",
+    "stats": {
+      "max_mp": 4,
+      "damage": 2,
+      "initiative": 3
+    },
+    "recipe": {
+      "station": "academy",
+      "level": 5,
+      "needs": {
+        "pin": 1,
+        "pearl": 3,
+        "crystal": 4
+      }
+    }
+  },
+  "ruby": {
+    "name": "Runa da brasa",
+    "category": "rune",
+    "rarity": 2,
+    "price": 44,
+    "desc": "Grave no selo do herói para causar mais dano. A runa anterior volta ao baú.",
+    "stats": {
+      "damage": 1
+    },
+    "recipe": {
+      "station": "academy",
+      "level": 1,
+      "needs": {
+        "crystal": 1,
+        "scale": 2
+      }
+    }
+  },
+  "mist": {
+    "name": "Runa de orvalho",
+    "category": "rune",
+    "rarity": 2,
+    "price": 44,
+    "desc": "Grave no selo do herói para ampliar a reserva de magia.",
+    "stats": {
+      "max_mp": 2
+    },
+    "recipe": {
+      "station": "academy",
+      "level": 1,
+      "needs": {
+        "crystal": 1,
+        "herb": 4
+      }
+    }
+  },
+  "salt": {
+    "name": "Runa do sal",
+    "category": "rune",
+    "rarity": 3,
+    "price": 85,
+    "desc": "Grave no selo do herói para endurecer a defesa.",
+    "stats": {
+      "ac": 1,
+      "max_hp": 2
+    },
+    "recipe": {
+      "station": "academy",
+      "level": 2,
+      "needs": {
+        "crystal": 2,
+        "pearl": 1,
+        "ore": 2
+      }
+    }
+  },
+  "fizz": {
+    "name": "Essência do sol",
+    "category": "material",
+    "rarity": 2,
+    "price": 48,
+    "desc": "Concentrado alquímico de escamas e flores. Reagente para runas.",
+    "recipe": {
+      "station": "alchemy",
+      "level": 2,
+      "needs": {
+        "herb": 3,
+        "scale": 2
+      }
+    }
+  },
+  "sap": {
+    "name": "Tinta astral",
+    "category": "material",
+    "rarity": 3,
+    "price": 76,
+    "desc": "Tinta luminosa para escrever os encantos do trovão.",
+    "recipe": {
+      "station": "alchemy",
+      "level": 3,
+      "needs": {
+        "fish": 4,
+        "crystal": 2
+      }
+    }
+  },
+  "dawn": {
+    "name": "Runa do trovão",
+    "category": "rune",
+    "rarity": 4,
+    "price": 166,
+    "desc": "A tinta chispa quando o herói alcança a arma.",
+    "stats": {
+      "attack": 1,
+      "damage": 2
+    },
+    "recipe": {
+      "station": "alchemy",
+      "level": 4,
+      "needs": {
+        "sap": 1,
+        "fizz": 1,
+        "ore": 2
+      }
+    }
+  },
+  "light": {
+    "name": "Runa da alvorada",
+    "category": "rune",
+    "rarity": 5,
+    "price": 298,
+    "desc": "Um selo tão antigo quanto a pedra da primeira ponte.",
+    "stats": {
+      "ac": 1,
+      "max_hp": 5,
+      "max_mp": 2
+    },
+    "recipe": {
+      "station": "alchemy",
+      "level": 5,
+      "needs": {
+        "salt": 1,
+        "fizz": 1,
+        "sap": 1,
+        "pearl": 2
+      }
+    }
+  }
+}
